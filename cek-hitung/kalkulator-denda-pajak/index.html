@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Denda Pajak Kendaraan | LayananPublik.com</title>
+    <meta name="description" content="Hitung denda keterlambatan pajak kendaraan motor dan mobil">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #fef2f2;
+            border-left: 4px solid #ef4444;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #dc2626;
+        }
+
+        .warning-box {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .warning-box h3 {
+            margin-top: 0;
+            color: #d97706;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Kalkulator Denda Pajak</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">⚠️</div>
+            <h1>Kalkulator Denda Pajak Kendaraan</h1>
+            <p>Hitung denda keterlambatan pajak kendaraan motor dan mobil</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="warning-box">
+            <h3>⏰ Penting: Bayar Pajak Tepat Waktu!</h3>
+            <p>Keterlambatan pembayaran pajak kendaraan akan dikenakan denda sesuai peraturan yang berlaku. Segera bayar pajak Anda untuk menghindari denda yang terus bertambah!</p>
+        </div>
+
+        <div class="info-box">
+            <h3>Tentang Denda Pajak Kendaraan</h3>
+            <p>Denda keterlambatan pajak kendaraan dihitung berdasarkan PKB (Pajak Kendaraan Bermotor) dan lama keterlambatan.</p>
+            <p><strong>Perhitungan Denda:</strong></p>
+            <ul>
+                <li><strong>Denda PKB:</strong> 25% x (PKB/12) x jumlah bulan terlambat</li>
+                <li><strong>Denda SWDKLLJ:</strong> Berlaku kelipatan jika terlambat lebih dari 1 tahun</li>
+                <li>Maksimal denda dihitung hingga 24 bulan (2 tahun)</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Data Kendaraan</h2>
+
+            <form id="dendaForm">
+                <div class="form-group">
+                    <label for="jenisKendaraan">Jenis Kendaraan</label>
+                    <select id="jenisKendaraan" required>
+                        <option value="">Pilih Jenis Kendaraan</option>
+                        <option value="motor">Motor (SWDKLLJ Rp 35.000)</option>
+                        <option value="mobil">Mobil (SWDKLLJ Rp 143.000)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="pkb">PKB - Pajak Kendaraan Bermotor (Rp)</label>
+                    <input type="number" id="pkb" placeholder="Contoh: 500000" required>
+                    <small style="color: #6b7280; font-size: 14px;">Lihat di STNK atau hasil kalkulator pajak</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="bulanTerlambat">Jumlah Bulan Terlambat</label>
+                    <input type="number" id="bulanTerlambat" placeholder="Contoh: 3" min="1" max="24" required>
+                    <small style="color: #6b7280; font-size: 14px;">Maksimal 24 bulan (2 tahun)</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">🧮 Hitung Denda</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Perhitungan Denda</h2>
+                <div class="result-item">
+                    <span>Jenis Kendaraan:</span>
+                    <span id="displayJenis">-</span>
+                </div>
+                <div class="result-item">
+                    <span>PKB (Pajak Kendaraan Bermotor):</span>
+                    <span id="displayPkb">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Bulan Terlambat:</span>
+                    <span id="displayBulan">0 bulan</span>
+                </div>
+                <div class="result-item">
+                    <span>Denda PKB (25% x PKB/12 x bulan):</span>
+                    <span id="dendaPkb">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Denda SWDKLLJ:</span>
+                    <span id="dendaSwdkllj">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Total Denda:</span>
+                    <strong id="totalDenda">Rp 0</strong>
+                </div>
+                <div class="result-item">
+                    <span>Total yang Harus Dibayar (PKB + Denda + SWDKLLJ):</span>
+                    <strong id="totalBayar">Rp 0</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('dendaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const jenisKendaraan = document.getElementById('jenisKendaraan').value;
+    const pkb = parseFloat(document.getElementById('pkb').value) || 0;
+    let bulanTerlambat = parseInt(document.getElementById('bulanTerlambat').value) || 0;
+
+    if (bulanTerlambat > 24) {
+        bulanTerlambat = 24;
+        document.getElementById('bulanTerlambat').value = 24;
+    }
+
+    const swdkllj = jenisKendaraan === 'motor' ? 35000 : 143000;
+
+    const dendaPkb = (25 / 100) * (pkb / 12) * bulanTerlambat;
+
+    let dendaSwdkllj = 0;
+    const tahunTerlambat = Math.ceil(bulanTerlambat / 12);
+    if (tahunTerlambat > 1) {
+        dendaSwdkllj = swdkllj * (tahunTerlambat - 1);
+    }
+
+    const totalDenda = dendaPkb + dendaSwdkllj;
+    const totalBayar = pkb + totalDenda + swdkllj;
+
+    const jenisText = jenisKendaraan === 'motor' ? 'Motor' : 'Mobil';
+
+    document.getElementById('displayJenis').textContent = jenisText;
+    document.getElementById('displayPkb').textContent = formatRupiah(pkb);
+    document.getElementById('displayBulan').textContent = bulanTerlambat + ' bulan';
+    document.getElementById('dendaPkb').textContent = formatRupiah(dendaPkb);
+    document.getElementById('dendaSwdkllj').textContent = formatRupiah(dendaSwdkllj);
+    document.getElementById('totalDenda').textContent = formatRupiah(totalDenda);
+    document.getElementById('totalBayar').textContent = formatRupiah(totalBayar);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

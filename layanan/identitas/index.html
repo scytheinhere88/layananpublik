@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Identitas & Kependudukan - LayananPublik.com</title>
+    <meta name="description" content="Panduan lengkap layanan identitas dan kependudukan Indonesia - KTP, KK, Akta Kelahiran, Akta Nikah, dan dokumen kependudukan lainnya">
+    <meta name="keywords" content="ktp, kartu keluarga, akta kelahiran, akta kematian, akta nikah, dokumen kependudukan">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/" class="nav-active">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/layanan/">Layanan</a>
+            <span>›</span>
+            <span>Identitas & Kependudukan</span>
+        </nav>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🪪</div>
+            <h1>Identitas & Kependudukan</h1>
+            <p>Panduan lengkap layanan dokumen identitas dan kependudukan di Indonesia</p>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORY INFO -->
+<section style="padding: 60px 0; background: white;">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <div style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 40px; border-radius: 16px; border-left: 5px solid #0B3C5D; margin-bottom: 48px;">
+                <h2 style="color: #0B3C5D; margin-bottom: 16px; font-size: 24px;">Tentang Layanan Identitas & Kependudukan</h2>
+                <p style="color: #64748b; line-height: 1.8; margin-bottom: 16px;">
+                    Layanan identitas dan kependudukan merupakan layanan administrasi pemerintah yang sangat penting bagi setiap warga negara Indonesia. Dokumen-dokumen ini menjadi syarat utama untuk berbagai keperluan seperti pendidikan, kesehatan, perbankan, hingga keperluan hukum.
+                </p>
+                <p style="color: #64748b; line-height: 1.8;">
+                    Layanan ini dikelola oleh Dinas Kependudukan dan Pencatatan Sipil (Disdukcapil) di setiap kabupaten/kota di seluruh Indonesia. Beberapa layanan sudah dapat diakses secara online untuk memudahkan masyarakat.
+                </p>
+            </div>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px; margin-bottom: 48px;">
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 700; color: #0B3C5D; margin-bottom: 8px;">8</div>
+                    <div style="color: #64748b; font-size: 15px;">Jenis Layanan</div>
+                </div>
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 700; color: #0B3C5D; margin-bottom: 8px;">514</div>
+                    <div style="color: #64748b; font-size: 15px;">Kantor Disdukcapil</div>
+                </div>
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 2px solid #e2e8f0; text-align: center;">
+                    <div style="font-size: 36px; font-weight: 700; color: #0B3C5D; margin-bottom: 8px;">Gratis</div>
+                    <div style="color: #64748b; font-size: 15px;">Biaya Layanan</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES LIST -->
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+        <h2 class="section-title">Daftar Layanan Identitas & Kependudukan</h2>
+        <p class="section-subtitle">Pilih layanan yang Anda butuhkan untuk melihat panduan lengkapnya</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <span class="service-icon">🪪</span>
+                <h4>KTP Elektronik (e-KTP)</h4>
+                <p class="description">Kartu Tanda Penduduk elektronik untuk warga negara Indonesia berusia 17 tahun ke atas atau sudah menikah</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">7-14 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Masa Berlaku</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Seumur Hidup</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>Kartu Keluarga (KK) asli</li>
+                    <li>Surat Pengantar RT/RW</li>
+                    <li>Akta Kelahiran/Ijazah</li>
+                    <li>Pas foto 4x6 latar merah</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">👨‍👩‍👧‍👦</span>
+                <h4>Kartu Keluarga (KK)</h4>
+                <p class="description">Dokumen resmi yang memuat data anggota keluarga dalam satu rumah tangga</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">1-3 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Masa Berlaku</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Sampai ada perubahan</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>KK lama (jika ada)</li>
+                    <li>KTP seluruh anggota keluarga</li>
+                    <li>Akta nikah (jika sudah menikah)</li>
+                    <li>Surat Keterangan Pindah (jika pindah domisili)</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">👶</span>
+                <h4>Akta Kelahiran</h4>
+                <p class="description">Dokumen resmi yang menyatakan kelahiran seseorang yang dikeluarkan oleh Disdukcapil</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">3-7 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Batas Waktu</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">60 hari setelah lahir</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>Surat Keterangan Lahir dari dokter/bidan</li>
+                    <li>KK dan KTP orang tua</li>
+                    <li>Akta nikah orang tua</li>
+                    <li>Pas foto bayi (untuk usia di atas 1 tahun)</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">⚰️</span>
+                <h4>Akta Kematian</h4>
+                <p class="description">Dokumen resmi yang menerangkan kematian seseorang yang dikeluarkan oleh Disdukcapil</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">1-3 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Batas Waktu</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">30 hari setelah meninggal</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>Surat Keterangan Kematian dari dokter/rumah sakit</li>
+                    <li>KTP dan KK almarhum</li>
+                    <li>KTP pelapor (keluarga)</li>
+                    <li>Surat keterangan RT/RW</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">📝</span>
+                <h4>Surat Keterangan Pindah</h4>
+                <p class="description">Dokumen yang diperlukan untuk pindah domisili dari satu daerah ke daerah lain</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">1-2 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Masa Berlaku</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">90 hari</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>KK dan KTP asli</li>
+                    <li>Surat Pengantar RT/RW</li>
+                    <li>Surat keterangan tempat tinggal baru</li>
+                    <li>Formulir permohonan pindah</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">👤</span>
+                <h4>Surat Keterangan Domisili</h4>
+                <p class="description">Surat keterangan yang menyatakan bahwa seseorang bertempat tinggal di suatu wilayah</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">1 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Masa Berlaku</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">6 bulan - 1 tahun</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>KTP asli</li>
+                    <li>Kartu Keluarga</li>
+                    <li>Surat Pengantar RT/RW</li>
+                    <li>Formulir permohonan</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🔄</span>
+                <h4>Perubahan Data KTP/KK</h4>
+                <p class="description">Layanan untuk mengubah atau memperbaiki data pada KTP atau Kartu Keluarga</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">3-7 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Jenis Perubahan</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Nama, Alamat, Status</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>KTP/KK lama yang akan diubah</li>
+                    <li>Dokumen pendukung perubahan</li>
+                    <li>Surat Pengantar RT/RW</li>
+                    <li>Formulir permohonan perubahan</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+
+            <div class="service-card">
+                <span class="service-icon">🆔</span>
+                <h4>Kartu Identitas Anak (KIA)</h4>
+                <p class="description">Identitas resmi untuk anak di bawah 17 tahun sebagai pengganti KTP</p>
+                <div style="margin: 16px 0; padding: 16px; background: #f8fafc; border-radius: 8px;">
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Biaya</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">Gratis</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+                        <span style="color: #64748b; font-size: 14px;">Waktu Proses</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">7-14 hari</span>
+                    </div>
+                    <div style="display: flex; justify-content: space-between;">
+                        <span style="color: #64748b; font-size: 14px;">Usia</span>
+                        <span style="color: #0B3C5D; font-weight: 600;">0-17 tahun</span>
+                    </div>
+                </div>
+                <ul style="text-align: left; margin: 16px 0; padding-left: 20px; color: #64748b; font-size: 14px;">
+                    <li>Akta Kelahiran anak</li>
+                    <li>KK dan KTP orang tua</li>
+                    <li>Pas foto anak 2x3 (latar merah)</li>
+                    <li>Formulir permohonan KIA</li>
+                </ul>
+                <a href="#" class="view-link">Panduan Lengkap →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TIPS SECTION -->
+<section style="padding: 60px 0; background: white;">
+    <div class="container">
+        <div style="max-width: 900px; margin: 0 auto;">
+            <h2 class="section-title">Tips Mengurus Dokumen Kependudukan</h2>
+            <p class="section-subtitle">Panduan praktis agar proses pengurusan dokumen berjalan lancar</p>
+
+            <div style="display: grid; gap: 24px; margin-top: 40px;">
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 32px; border-radius: 12px; border-left: 4px solid #0B3C5D;">
+                    <h3 style="color: #0B3C5D; margin-bottom: 12px; font-size: 20px;">✅ Siapkan Dokumen Lengkap</h3>
+                    <p style="color: #64748b; line-height: 1.8;">Pastikan semua dokumen persyaratan sudah lengkap sebelum datang ke kantor Disdukcapil. Bawa dokumen asli dan fotokopi sesuai kebutuhan.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 32px; border-radius: 12px; border-left: 4px solid #0B3C5D;">
+                    <h3 style="color: #0B3C5D; margin-bottom: 12px; font-size: 20px;">⏰ Datang Pagi Hari</h3>
+                    <p style="color: #64748b; line-height: 1.8;">Datang di jam buka kantor (biasanya 08.00) untuk menghindari antrean panjang. Beberapa kantor Disdukcapil juga melayani dengan sistem online appointment.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 32px; border-radius: 12px; border-left: 4px solid #0B3C5D;">
+                    <h3 style="color: #0B3C5D; margin-bottom: 12px; font-size: 20px;">💻 Manfaatkan Layanan Online</h3>
+                    <p style="color: #64748b; line-height: 1.8;">Banyak Disdukcapil sudah menyediakan layanan online. Cek website Disdukcapil daerah Anda untuk pendaftaran online atau konsultasi via WhatsApp.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 32px; border-radius: 12px; border-left: 4px solid #0B3C5D;">
+                    <h3 style="color: #0B3C5D; margin-bottom: 12px; font-size: 20px;">💰 Hati-hati dengan Calo</h3>
+                    <p style="color: #64748b; line-height: 1.8;">Semua layanan kependudukan GRATIS. Tidak ada biaya resmi. Jangan percaya pada calo atau oknum yang menjanjikan proses cepat dengan biaya tertentu.</p>
+                </div>
+
+                <div style="background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%); padding: 32px; border-radius: 12px; border-left: 4px solid #0B3C5D;">
+                    <h3 style="color: #0B3C5D; margin-bottom: 12px; font-size: 20px;">📱 Simpan Nomor Resi</h3>
+                    <p style="color: #64748b; line-height: 1.8;">Setelah mengajukan permohonan, Anda akan mendapat nomor resi. Simpan baik-baik untuk tracking status dan pengambilan dokumen.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FAQ -->
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+        <div style="max-width: 800px; margin: 0 auto;">
+            <h2 class="section-title">Pertanyaan yang Sering Diajukan</h2>
+            <p class="section-subtitle">Jawaban untuk pertanyaan umum seputar layanan kependudukan</p>
+
+            <div style="display: flex; flex-direction: column; gap: 16px; margin-top: 40px;">
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h4 style="color: #0B3C5D; margin-bottom: 12px; font-size: 16px;">❓ Apakah semua layanan kependudukan gratis?</h4>
+                    <p style="color: #64748b; line-height: 1.6;">Ya, semua layanan administrasi kependudukan seperti KTP, KK, Akta Kelahiran, dll adalah GRATIS sesuai aturan pemerintah.</p>
+                </div>
+
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h4 style="color: #0B3C5D; margin-bottom: 12px; font-size: 16px;">❓ Berapa lama proses pembuatan e-KTP?</h4>
+                    <p style="color: #64748b; line-height: 1.6;">Proses pembuatan e-KTP umumnya memakan waktu 7-14 hari kerja tergantung antrian dan sistem di masing-masing daerah.</p>
+                </div>
+
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h4 style="color: #0B3C5D; margin-bottom: 12px; font-size: 16px;">❓ Bagaimana jika kehilangan KTP?</h4>
+                    <p style="color: #64748b; line-height: 1.6;">Segera lapor kehilangan ke polisi untuk mendapat surat kehilangan, lalu urus pembuatan KTP baru di Disdukcapil dengan membawa surat kehilangan tersebut.</p>
+                </div>
+
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h4 style="color: #0B3C5D; margin-bottom: 12px; font-size: 16px;">❓ Apakah bisa urus KTP di luar domisili KTP?</h4>
+                    <p style="color: #64748b; line-height: 1.6;">Tidak bisa. KTP harus diurus di Disdukcapil sesuai alamat yang tertera di Kartu Keluarga (domisili KTP).</p>
+                </div>
+
+                <div style="background: white; padding: 24px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                    <h4 style="color: #0B3C5D; margin-bottom: 12px; font-size: 16px;">❓ Apa bedanya akta kelahiran dan KIA?</h4>
+                    <p style="color: #64748b; line-height: 1.6;">Akta kelahiran adalah dokumen yang mencatat peristiwa kelahiran, sedangkan KIA adalah kartu identitas untuk anak di bawah 17 tahun.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2 style="color: white; margin-bottom: 16px;">Butuh Bantuan Lebih Lanjut?</h2>
+            <p style="color: rgba(255,255,255,0.9); margin-bottom: 32px;">Hubungi Disdukcapil daerah Anda atau konsultasi dengan kami</p>
+
+            <div class="cta-buttons">
+                <a href="/tentang/kontak/" class="btn btn-primary">📞 Hubungi Kami</a>
+                <a href="/layanan/" class="btn btn-secondary">← Kembali ke Layanan</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/pencarian/">Pencarian</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                    <li><a href="/layanan/pendidikan/">Pendidikan</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                    <li><a href="/tentang/kontak/">Kontak</a></li>
+                    <li><a href="/tentang/faq/">FAQ</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/panduan/">Panduan</a></li>
+                    <li><a href="/artikel/">Artikel</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

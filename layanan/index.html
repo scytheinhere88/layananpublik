@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Layanan Publik Indonesia - LayananPublik.com</title>
+    <meta name="description" content="Panduan lengkap layanan publik Indonesia - KTP, BPJS, SAMSAT, NPWP, SIM, Paspor dan layanan pemerintah lainnya">
+    <meta name="keywords" content="layanan publik, ktp, bpjs, samsat, npwp, sim, paspor, layanan pemerintah indonesia">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0B3C5D;
+            --secondary-blue: #164863;
+            --accent-blue: #1a5a7f;
+            --white: #FFFFFF;
+            --light-gray: #F2F4F6;
+            --medium-gray: #E5E7EB;
+            --soft-gold: #C9A24D;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --border-color: #D1D5DB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(11, 60, 93, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVIGATION */
+        .top-bar {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-header {
+            background: var(--white);
+            border-bottom: 3px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .site-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.85;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .site-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .site-tagline {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-navigation ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .main-navigation a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .main-navigation a:hover {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .main-navigation .nav-active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: var(--light-gray);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .breadcrumb-nav a:hover {
+            opacity: 0.7;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--text-secondary);
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23ffffff" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .page-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* SEARCH SECTION */
+        .search-section {
+            padding: 50px 0;
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .search-box-large {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 20px 60px 20px 24px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 17px;
+            transition: all 0.2s;
+        }
+
+        .search-input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 4px rgba(11, 60, 93, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 24px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 24px;
+            color: var(--text-secondary);
+        }
+
+        /* CATEGORIES SECTION */
+        .categories-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .section-title {
+            font-size: 36px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 50px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .category-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 40px 30px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .category-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--soft-gold));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .category-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .category-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .category-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--light-gray);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            transition: all 0.3s ease;
+        }
+
+        .category-card:hover .category-icon {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            transform: scale(1.1);
+        }
+
+        .category-card h3 {
+            font-size: 24px;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .category-card p {
+            color: var(--text-secondary);
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 15px;
+        }
+
+        .service-count {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 700;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .category-link {
+            display: block;
+            text-align: center;
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.2s;
+        }
+
+        .category-link:hover {
+            opacity: 0.7;
+        }
+
+        /* POPULAR SERVICES */
+        .popular-services-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .service-card h4 {
+            font-size: 18px;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .service-card .description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .service-card .view-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* FEATURES SECTION */
+        .features-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            color: var(--white);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .feature-card {
+            text-align: center;
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 36px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card h3 {
+            font-size: 22px;
+            margin-bottom: 12px;
+            color: var(--white);
+        }
+
+        .feature-card p {
+            opacity: 0.95;
+            line-height: 1.7;
+        }
+
+        /* HOW TO USE */
+        .howto-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .howto-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .howto-step {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            position: relative;
+        }
+
+        .step-number {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-blue);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 24px;
+            font-weight: 700;
+        }
+
+        .howto-step h4 {
+            font-size: 18px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .howto-step p {
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        /* CTA SECTION */
+        .cta-section {
+            padding: 80px 0;
+            background: var(--white);
+            text-align: center;
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+
+        .btn {
+            padding: 16px 36px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: none;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background: var(--secondary-blue);
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .btn-secondary {
+            background: var(--light-gray);
+            color: var(--text-primary);
+            border: 2px solid var(--border-color);
+        }
+
+        .btn-secondary:hover {
+            background: var(--medium-gray);
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .category-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .main-navigation {
+                display: none;
+            }
+
+            .main-navigation.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                box-shadow: var(--shadow-md);
+            }
+
+            .main-navigation.active ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .main-navigation.active a {
+                border-radius: 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .category-grid,
+            .services-grid,
+            .features-grid,
+            .howto-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+
+        /* UTILITY */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/" class="nav-active">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <span>Layanan Publik</span>
+        </nav>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">📋</div>
+            <h1>Layanan Publik Indonesia</h1>
+            <p>Panduan lengkap dan terpercaya untuk semua jenis layanan pemerintah di Indonesia</p>
+        </div>
+    </div>
+</section>
+
+<!-- SEARCH SECTION -->
+<section class="search-section">
+    <div class="container">
+        <div class="search-box-large">
+            <div class="search-input-wrapper">
+                <input type="text" placeholder="Cari layanan yang Anda butuhkan..." id="serviceSearch">
+                <span class="search-icon">🔍</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CATEGORIES SECTION -->
+<section class="categories-section">
+    <div class="container">
+        <h2 class="section-title">Kategori Layanan</h2>
+        <p class="section-subtitle">Temukan layanan publik berdasarkan kategori yang Anda butuhkan</p>
+
+        <div class="category-grid">
+            <!-- Identitas -->
+            <div class="category-card" onclick="location.href='/layanan/identitas/'">
+                <div class="category-icon">🪪</div>
+                <div style="text-align: center;">
+                    <span class="service-count">8 Layanan</span>
+                </div>
+                <h3>Identitas & Kependudukan</h3>
+                <p>KTP, KK, Akta Kelahiran, Akta Kematian, dan dokumen kependudukan lainnya</p>
+                <a href="/layanan/identitas/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Kesehatan -->
+            <div class="category-card" onclick="location.href='/layanan/kesehatan/'">
+                <div class="category-icon">🏥</div>
+                <div style="text-align: center;">
+                    <span class="service-count">6 Layanan</span>
+                </div>
+                <h3>Kesehatan</h3>
+                <p>BPJS Kesehatan, Puskesmas, Rumah Sakit, dan layanan kesehatan publik</p>
+                <a href="/layanan/kesehatan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Pajak -->
+            <div class="category-card" onclick="location.href='/layanan/pajak/'">
+                <div class="category-icon">💰</div>
+                <div style="text-align: center;">
+                    <span class="service-count">7 Layanan</span>
+                </div>
+                <h3>Pajak & Retribusi</h3>
+                <p>NPWP, PBB, Pajak Daerah, dan berbagai jenis pajak lainnya</p>
+                <a href="/layanan/pajak/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Kendaraan -->
+            <div class="category-card" onclick="location.href='/layanan/kendaraan/'">
+                <div class="category-icon">🚗</div>
+                <div style="text-align: center;">
+                    <span class="service-count">5 Layanan</span>
+                </div>
+                <h3>Kendaraan Bermotor</h3>
+                <p>SIM, STNK, BPKB, SAMSAT, dan layanan kendaraan bermotor</p>
+                <a href="/layanan/kendaraan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Pendidikan -->
+            <div class="category-card" onclick="location.href='/layanan/pendidikan/'">
+                <div class="category-icon">🎓</div>
+                <div style="text-align: center;">
+                    <span class="service-count">6 Layanan</span>
+                </div>
+                <h3>Pendidikan</h3>
+                <p>NISN, Beasiswa, Ijazah, dan layanan pendidikan lainnya</p>
+                <a href="/layanan/pendidikan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Imigrasi -->
+            <div class="category-card" onclick="location.href='/layanan/imigrasi/'">
+                <div class="category-icon">🛂</div>
+                <div style="text-align: center;">
+                    <span class="service-count">4 Layanan</span>
+                </div>
+                <h3>Imigrasi & Perjalanan</h3>
+                <p>Paspor, Visa, Exit Permit, dan dokumen perjalanan lainnya</p>
+                <a href="/layanan/imigrasi/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Ketenagakerjaan -->
+            <div class="category-card" onclick="location.href='/layanan/ketenagakerjaan/'">
+                <div class="category-icon">💼</div>
+                <div style="text-align: center;">
+                    <span class="service-count">5 Layanan</span>
+                </div>
+                <h3>Ketenagakerjaan</h3>
+                <p>Kartu Kuning, BPJS Ketenagakerjaan, dan layanan tenaga kerja</p>
+                <a href="/layanan/ketenagakerjaan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Perizinan -->
+            <div class="category-card" onclick="location.href='/layanan/perizinan/'">
+                <div class="category-icon">📜</div>
+                <div style="text-align: center;">
+                    <span class="service-count">10 Layanan</span>
+                </div>
+                <h3>Perizinan Usaha</h3>
+                <p>IMB, SIUP, TDP, NIB, dan berbagai izin usaha lainnya</p>
+                <a href="/layanan/perizinan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Sosial -->
+            <div class="category-card" onclick="location.href='/layanan/sosial/'">
+                <div class="category-icon">🤝</div>
+                <div style="text-align: center;">
+                    <span class="service-count">5 Layanan</span>
+                </div>
+                <h3>Bantuan Sosial</h3>
+                <p>PKH, Kartu Sembako, Bansos, dan program bantuan sosial</p>
+                <a href="/layanan/sosial/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Pertanahan -->
+            <div class="category-card" onclick="location.href='/layanan/pertanahan/'">
+                <div class="category-icon">🏡</div>
+                <div style="text-align: center;">
+                    <span class="service-count">6 Layanan</span>
+                </div>
+                <h3>Pertanahan</h3>
+                <p>Sertifikat Tanah, IMB, AJB, dan layanan pertanahan BPN</p>
+                <a href="/layanan/pertanahan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Hukum -->
+            <div class="category-card" onclick="location.href='/layanan/hukum/'">
+                <div class="category-icon">⚖️</div>
+                <div style="text-align: center;">
+                    <span class="service-count">4 Layanan</span>
+                </div>
+                <h3>Hukum & Notaris</h3>
+                <p>Legalisasi, Notaris, SKCK, dan layanan hukum lainnya</p>
+                <a href="/layanan/hukum/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+
+            <!-- Pernikahan -->
+            <div class="category-card" onclick="location.href='/layanan/pernikahan/'">
+                <div class="category-icon">💍</div>
+                <div style="text-align: center;">
+                    <span class="service-count">4 Layanan</span>
+                </div>
+                <h3>Pernikahan & Perceraian</h3>
+                <p>Akta Nikah, Buku Nikah, Cerai, dan layanan KUA</p>
+                <a href="/layanan/pernikahan/" class="category-link">Lihat Semua Layanan →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POPULAR SERVICES -->
+<section class="popular-services-section">
+    <div class="container">
+        <h2 class="section-title">Layanan Paling Dicari</h2>
+        <p class="section-subtitle">Layanan yang paling sering diakses oleh masyarakat Indonesia</p>
+
+        <div class="services-grid">
+            <div class="service-card" onclick="location.href='/layanan/identitas/ktp/'">
+                <span class="service-icon">🪪</span>
+                <h4>KTP Elektronik</h4>
+                <p class="description">Kartu Tanda Penduduk</p>
+                <a href="/layanan/identitas/ktp/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/kesehatan/bpjs/'">
+                <span class="service-icon">🏥</span>
+                <h4>BPJS Kesehatan</h4>
+                <p class="description">Jaminan Kesehatan Nasional</p>
+                <a href="/layanan/kesehatan/bpjs/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/kendaraan/samsat/'">
+                <span class="service-icon">🚗</span>
+                <h4>SAMSAT</h4>
+                <p class="description">Pajak Kendaraan Bermotor</p>
+                <a href="/layanan/kendaraan/samsat/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/pajak/npwp/'">
+                <span class="service-icon">💳</span>
+                <h4>NPWP</h4>
+                <p class="description">Nomor Pokok Wajib Pajak</p>
+                <a href="/layanan/pajak/npwp/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/kendaraan/sim/'">
+                <span class="service-icon">🚘</span>
+                <h4>SIM</h4>
+                <p class="description">Surat Izin Mengemudi</p>
+                <a href="/layanan/kendaraan/sim/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/identitas/akta-kelahiran/'">
+                <span class="service-icon">👶</span>
+                <h4>Akta Kelahiran</h4>
+                <p class="description">Dokumen Kelahiran</p>
+                <a href="/layanan/identitas/akta-kelahiran/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/identitas/kartu-keluarga/'">
+                <span class="service-icon">👨‍👩‍👧‍👦</span>
+                <h4>Kartu Keluarga</h4>
+                <p class="description">Dokumen Keluarga</p>
+                <a href="/layanan/identitas/kartu-keluarga/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/imigrasi/paspor/'">
+                <span class="service-icon">🛂</span>
+                <h4>Paspor</h4>
+                <p class="description">Dokumen Perjalanan</p>
+                <a href="/layanan/imigrasi/paspor/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/hukum/skck/'">
+                <span class="service-icon">📋</span>
+                <h4>SKCK</h4>
+                <p class="description">Surat Keterangan Catatan Kepolisian</p>
+                <a href="/layanan/hukum/skck/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/pajak/pbb/'">
+                <span class="service-icon">🏠</span>
+                <h4>PBB</h4>
+                <p class="description">Pajak Bumi dan Bangunan</p>
+                <a href="/layanan/pajak/pbb/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/kendaraan/stnk/'">
+                <span class="service-icon">📄</span>
+                <h4>STNK</h4>
+                <p class="description">Surat Tanda Nomor Kendaraan</p>
+                <a href="/layanan/kendaraan/stnk/" class="view-link">Pelajari →</a>
+            </div>
+
+            <div class="service-card" onclick="location.href='/layanan/pendidikan/nisn/'">
+                <span class="service-icon">🎓</span>
+                <h4>NISN</h4>
+                <p class="description">Nomor Induk Siswa Nasional</p>
+                <a href="/layanan/pendidikan/nisn/" class="view-link">Pelajari →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FEATURES SECTION -->
+<section class="features-section">
+    <div class="container">
+        <h2 class="section-title" style="color: white;">Mengapa Menggunakan LayananPublik.com?</h2>
+        <p class="section-subtitle" style="color: rgba(255,255,255,0.9);">Panduan lengkap dan terpercaya untuk semua layanan pemerintah</p>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">📖</div>
+                <h3>Panduan Lengkap</h3>
+                <p>Informasi detail mengenai persyaratan, prosedur, biaya, dan lokasi pelayanan untuk setiap layanan publik</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">🔄</div>
+                <h3>Selalu Update</h3>
+                <p>Informasi yang selalu diperbarui mengikuti regulasi dan kebijakan terbaru dari pemerintah</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">✅</div>
+                <h3>Mudah Dipahami</h3>
+                <p>Penjelasan yang sederhana dan mudah dimengerti untuk semua kalangan masyarakat</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- HOW TO USE -->
+<section class="howto-section">
+    <div class="container">
+        <h2 class="section-title">Cara Menggunakan Portal</h2>
+        <p class="section-subtitle">Ikuti langkah mudah untuk menemukan informasi layanan yang Anda butuhkan</p>
+
+        <div class="howto-grid">
+            <div class="howto-step">
+                <div class="step-number">1</div>
+                <h4>Pilih Kategori</h4>
+                <p>Pilih kategori layanan sesuai dengan kebutuhan Anda</p>
+            </div>
+
+            <div class="howto-step">
+                <div class="step-number">2</div>
+                <h4>Cari Layanan</h4>
+                <p>Temukan layanan spesifik yang ingin Anda akses</p>
+            </div>
+
+            <div class="howto-step">
+                <div class="step-number">3</div>
+                <h4>Baca Panduan</h4>
+                <p>Pelajari persyaratan dan prosedur lengkapnya</p>
+            </div>
+
+            <div class="howto-step">
+                <div class="step-number">4</div>
+                <h4>Akses Layanan</h4>
+                <p>Kunjungi kantor layanan atau akses online</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section class="cta-section">
+    <div class="container">
+        <div class="cta-content">
+            <h2 class="section-title">Tidak Menemukan Layanan?</h2>
+            <p class="section-subtitle">Hubungi kami atau jelajahi lebih banyak kategori layanan publik</p>
+            
+            <div class="cta-buttons">
+                <a href="/tentang/kontak/" class="btn btn-primary">📞 Hubungi Kami</a>
+                <a href="/pencarian/" class="btn btn-secondary">🔍 Pencarian Lanjutan</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/pencarian/">Pencarian</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                    <li><a href="/layanan/pendidikan/">Pendidikan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                    <li><a href="/tentang/kontak/">Kontak</a></li>
+                    <li><a href="/tentang/faq/">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/panduan/">Panduan</a></li>
+                    <li><a href="/artikel/">Artikel</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('active');
+}
+
+// Search functionality
+document.getElementById('serviceSearch').addEventListener('keyup', function(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    if (searchTerm.length > 2) {
+        // In a real implementation, this would filter or redirect to search results
+        console.log('Searching for:', searchTerm);
+    }
+});
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    
+    if (nav.classList.contains('active') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        nav.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

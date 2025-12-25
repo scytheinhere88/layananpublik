@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek & Validasi NIK - Nomor Induk Kependudukan | LayananPublik.com</title>
+    <meta name="description" content="Validasi dan cek informasi dari Nomor Induk Kependudukan (NIK) Anda">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-container.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            align-items: center;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .status-valid {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .status-invalid {
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Cek NIK</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🔍</div>
+            <h1>Cek & Validasi NIK</h1>
+            <p>Validasi dan cek informasi dari Nomor Induk Kependudukan (NIK) Anda</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang NIK</h3>
+            <p>NIK (Nomor Induk Kependudukan) adalah nomor identitas unik yang diberikan kepada setiap penduduk Indonesia. NIK terdiri dari 16 digit yang mengandung informasi:</p>
+            <ul>
+                <li><strong>6 digit pertama:</strong> Kode provinsi, kabupaten/kota, dan kecamatan</li>
+                <li><strong>6 digit berikutnya:</strong> Tanggal lahir (DDMMYY), untuk perempuan ditambah 40 pada tanggal</li>
+                <li><strong>4 digit terakhir:</strong> Nomor urut pendaftaran</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input NIK</h2>
+
+            <form id="nikForm">
+                <div class="form-group">
+                    <label for="nikInput">Nomor Induk Kependudukan (16 digit)</label>
+                    <input type="text" id="nikInput" placeholder="Contoh: 3174012901900001" maxlength="16" required>
+                    <small style="color: #6b7280; font-size: 14px;">Masukkan 16 digit NIK Anda</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">✅ Cek NIK</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Validasi</h2>
+                <div class="result-item">
+                    <span>Status:</span>
+                    <span class="status-badge" id="status">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Provinsi:</span>
+                    <span id="provinsi">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Kabupaten/Kota:</span>
+                    <span id="kabkota">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Kecamatan:</span>
+                    <span id="kecamatan">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Tanggal Lahir:</span>
+                    <span id="tanggalLahir">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Usia (estimasi):</span>
+                    <span id="usia">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Jenis Kelamin:</span>
+                    <span id="jenisKelamin">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Nomor Urut:</span>
+                    <span id="nomorUrut">-</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('nikForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nik = document.getElementById('nikInput').value.trim();
+    const resultContainer = document.getElementById('resultContainer');
+
+    if (nik.length !== 16 || !/^\d+$/.test(nik)) {
+        resultContainer.classList.add('show', 'error');
+        resultContainer.classList.remove('show');
+        setTimeout(() => resultContainer.classList.add('show'), 10);
+
+        document.getElementById('status').textContent = '❌ NIK Tidak Valid';
+        document.getElementById('status').className = 'status-badge status-invalid';
+        document.getElementById('provinsi').textContent = 'NIK harus 16 digit angka';
+        document.getElementById('kabkota').textContent = '-';
+        document.getElementById('kecamatan').textContent = '-';
+        document.getElementById('tanggalLahir').textContent = '-';
+        document.getElementById('usia').textContent = '-';
+        document.getElementById('jenisKelamin').textContent = '-';
+        document.getElementById('nomorUrut').textContent = '-';
+
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    const kodeProv = nik.substring(0, 2);
+    const kodeKabKota = nik.substring(0, 4);
+    const kodeKec = nik.substring(0, 6);
+
+    let tanggal = parseInt(nik.substring(6, 8));
+    let jenisKelamin = 'Laki-laki';
+
+    if (tanggal > 40) {
+        tanggal -= 40;
+        jenisKelamin = 'Perempuan';
+    }
+
+    const bulan = nik.substring(8, 10);
+    const tahun = nik.substring(10, 12);
+    const fullYear = parseInt(tahun) > 50 ? '19' + tahun : '20' + tahun;
+
+    const tanggalLahir = `${String(tanggal).padStart(2, '0')}-${bulan}-${fullYear}`;
+
+    const birthDate = new Date(`${fullYear}-${bulan}-${String(tanggal).padStart(2, '0')}`);
+    const today = new Date();
+    let usia = today.getFullYear() - birthDate.getFullYear();
+    const monthDiff = today.getMonth() - birthDate.getMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+        usia--;
+    }
+
+    const nomorUrut = nik.substring(12, 16);
+
+    const provinsiMap = {
+        '11': 'Aceh', '12': 'Sumatera Utara', '13': 'Sumatera Barat', '14': 'Riau',
+        '15': 'Jambi', '16': 'Sumatera Selatan', '17': 'Bengkulu', '18': 'Lampung',
+        '19': 'Kepulauan Bangka Belitung', '21': 'Kepulauan Riau', '31': 'DKI Jakarta',
+        '32': 'Jawa Barat', '33': 'Jawa Tengah', '34': 'DI Yogyakarta', '35': 'Jawa Timur',
+        '36': 'Banten', '51': 'Bali', '52': 'Nusa Tenggara Barat', '53': 'Nusa Tenggara Timur',
+        '61': 'Kalimantan Barat', '62': 'Kalimantan Tengah', '63': 'Kalimantan Selatan',
+        '64': 'Kalimantan Timur', '65': 'Kalimantan Utara', '71': 'Sulawesi Utara',
+        '72': 'Sulawesi Tengah', '73': 'Sulawesi Selatan', '74': 'Sulawesi Tenggara',
+        '75': 'Gorontalo', '76': 'Sulawesi Barat', '81': 'Maluku', '82': 'Maluku Utara',
+        '91': 'Papua Barat', '94': 'Papua'
+    };
+
+    const provinsi = provinsiMap[kodeProv] || 'Tidak Diketahui';
+
+    resultContainer.classList.remove('error');
+    resultContainer.classList.add('show');
+
+    document.getElementById('status').textContent = '✅ NIK Valid';
+    document.getElementById('status').className = 'status-badge status-valid';
+    document.getElementById('provinsi').textContent = provinsi;
+    document.getElementById('kabkota').textContent = `Kode: ${kodeKabKota}`;
+    document.getElementById('kecamatan').textContent = `Kode: ${kodeKec}`;
+    document.getElementById('tanggalLahir').textContent = tanggalLahir;
+    document.getElementById('usia').textContent = usia + ' tahun';
+    document.getElementById('jenisKelamin').textContent = jenisKelamin;
+    document.getElementById('nomorUrut').textContent = nomorUrut;
+
+    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.getElementById('nikInput').addEventListener('input', function(e) {
+    this.value = this.value.replace(/\D/g, '');
+});
+</script>
+
+</body>
+</html>

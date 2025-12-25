@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimasi Biaya Paspor - Paspor Biasa & E-Paspor | LayananPublik.com</title>
+    <meta name="description" content="Hitung estimasi biaya pengurusan paspor baru, perpanjangan, dan penggantian">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .detail-list {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-list h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .detail-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Estimasi Biaya Paspor</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🛂</div>
+            <h1>Estimasi Biaya Pengurusan Paspor</h1>
+            <p>Hitung estimasi biaya pengurusan paspor baru dan perpanjangan</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang Biaya Paspor</h3>
+            <p>Biaya pengurusan paspor telah ditetapkan berdasarkan Peraturan Pemerintah No. 26 Tahun 2024 yang berlaku efektif mulai 25 Juni 2024.</p>
+            <p><strong>Jenis Paspor:</strong></p>
+            <ul>
+                <li><strong>Paspor Elektronik (E-Paspor) 48 Halaman:</strong> Standar untuk perjalanan internasional, berlaku 5 tahun</li>
+                <li><strong>Paspor Elektronik (E-Paspor) 24 Halaman:</strong> Versi ringkas, berlaku 5 tahun</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Pilih Jenis Layanan</h2>
+
+            <form id="pasporForm">
+                <div class="form-group">
+                    <label for="jenisPaspor">Jenis Paspor</label>
+                    <select id="jenisPaspor" required>
+                        <option value="">-- Pilih Jenis Paspor --</option>
+                        <option value="48">E-Paspor 48 Halaman (Standar)</option>
+                        <option value="24">E-Paspor 24 Halaman</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisLayanan">Jenis Layanan</label>
+                    <select id="jenisLayanan" required>
+                        <option value="">-- Pilih Jenis Layanan --</option>
+                        <option value="baru">Paspor Baru</option>
+                        <option value="perpanjangan">Perpanjangan/Penggantian</option>
+                        <option value="hilang">Paspor Hilang/Rusak</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-btn">💰 Hitung Biaya</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Rincian Biaya</h2>
+                <div class="result-item">
+                    <span>Jenis Paspor:</span>
+                    <span id="displayJenisPaspor">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Jenis Layanan:</span>
+                    <span id="displayLayanan">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Masa Berlaku:</span>
+                    <span>5 Tahun</span>
+                </div>
+                <div class="result-item">
+                    <span>Biaya PNBP:</span>
+                    <span id="biayaPNBP">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Total Biaya Resmi:</span>
+                    <strong id="totalBiaya">Rp 0</strong>
+                </div>
+
+                <div class="detail-list">
+                    <h4>⚠️ Catatan Penting:</h4>
+                    <ul>
+                        <li>Biaya ini adalah biaya resmi sesuai PP No. 26 Tahun 2024</li>
+                        <li>Tidak ada biaya tambahan yang sah di luar biaya PNBP</li>
+                        <li>Proses pengurusan melalui sistem online di imigrasi.go.id</li>
+                        <li>Wajib membuat janji temu (appointment) terlebih dahulu</li>
+                        <li>Masa berlaku paspor: 5 tahun sejak tanggal diterbitkan</li>
+                        <li>Proses selesai dalam 3-5 hari kerja</li>
+                    </ul>
+                </div>
+
+                <div class="detail-list">
+                    <h4>📋 Persyaratan Umum:</h4>
+                    <ul>
+                        <li>KTP asli dan fotokopi</li>
+                        <li>Kartu Keluarga asli dan fotokopi</li>
+                        <li>Akta Kelahiran asli dan fotokopi</li>
+                        <li>Pas foto ukuran 4x6 cm (berlatar belakang putih) sebanyak 2 lembar</li>
+                        <li>Bukti pembayaran PNBP</li>
+                        <li>Paspor lama (untuk perpanjangan/penggantian)</li>
+                        <li>Surat kehilangan dari Kepolisian (untuk paspor hilang)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+const biayaPaspor = {
+    '48': { baru: 350000, perpanjangan: 350000, hilang: 350000 },
+    '24': { baru: 200000, perpanjangan: 200000, hilang: 200000 }
+};
+
+const namaPaspor = {
+    '48': 'E-Paspor 48 Halaman (Standar)',
+    '24': 'E-Paspor 24 Halaman'
+};
+
+const namaLayanan = {
+    'baru': 'Penerbitan Paspor Baru',
+    'perpanjangan': 'Perpanjangan/Penggantian Paspor',
+    'hilang': 'Penggantian Paspor Hilang/Rusak'
+};
+
+document.getElementById('pasporForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const jenisPaspor = document.getElementById('jenisPaspor').value;
+    const jenisLayanan = document.getElementById('jenisLayanan').value;
+
+    if (!jenisPaspor || !jenisLayanan) {
+        alert('Mohon lengkapi semua pilihan');
+        return;
+    }
+
+    const biaya = biayaPaspor[jenisPaspor][jenisLayanan];
+
+    document.getElementById('displayJenisPaspor').textContent = namaPaspor[jenisPaspor];
+    document.getElementById('displayLayanan').textContent = namaLayanan[jenisLayanan];
+    document.getElementById('biayaPNBP').textContent = formatRupiah(biaya);
+    document.getElementById('totalBiaya').textContent = formatRupiah(biaya);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + angka.toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

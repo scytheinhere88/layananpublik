@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Provinsi di Indonesia - LayananPublik.com</title>
+    <meta name="description" content="Daftar lengkap 38 provinsi di Indonesia - panduan layanan publik untuk setiap provinsi dari Aceh hingga Papua">
+    <meta name="keywords" content="provinsi indonesia, layanan publik provinsi, 38 provinsi, pemerintah daerah">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0B3C5D;
+            --secondary-blue: #164863;
+            --accent-blue: #1a5a7f;
+            --white: #FFFFFF;
+            --light-gray: #F2F4F6;
+            --medium-gray: #E5E7EB;
+            --soft-gold: #C9A24D;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --border-color: #D1D5DB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(11, 60, 93, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVIGATION */
+        .top-bar {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-header {
+            background: var(--white);
+            border-bottom: 3px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .site-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.85;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .site-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .site-tagline {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-navigation ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .main-navigation a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .main-navigation a:hover {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .main-navigation .nav-active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: var(--light-gray);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .breadcrumb-nav a:hover {
+            opacity: 0.7;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--text-secondary);
+        }
+
+        /* PAGE HEADER */
+        .page-header {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .page-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23ffffff" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .page-header-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+        }
+
+        .page-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 40px;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .page-header h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+            color: var(--white);
+        }
+
+        .page-header p {
+            font-size: 18px;
+            opacity: 0.95;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 30px 0;
+            margin-bottom: 50px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            background: var(--light-gray);
+        }
+
+        .stat-box .number {
+            font-size: 36px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-box .label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* FILTER SECTION */
+        .filter-section {
+            padding: 40px 0;
+            background: var(--white);
+        }
+
+        .filter-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .filter-header h2 {
+            font-size: 28px;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .filter-header p {
+            color: var(--text-secondary);
+        }
+
+        .search-filter-box {
+            max-width: 600px;
+            margin: 0 auto 30px;
+        }
+
+        .search-input-wrapper {
+            position: relative;
+        }
+
+        .search-input-wrapper input {
+            width: 100%;
+            padding: 16px 50px 16px 20px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 16px;
+            transition: all 0.2s;
+        }
+
+        .search-input-wrapper input:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(11, 60, 93, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 20px;
+            color: var(--text-secondary);
+        }
+
+        .island-filter {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 25px;
+        }
+
+        .filter-btn {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            color: var(--text-primary);
+            padding: 10px 24px;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background: var(--light-gray);
+        }
+
+        .filter-btn.active {
+            background: var(--primary-blue);
+            color: var(--white);
+            border-color: var(--primary-blue);
+        }
+
+        /* PROVINCES SECTION */
+        .provinces-section {
+            padding: 50px 0 80px;
+            background: var(--light-gray);
+        }
+
+        .island-group {
+            margin-bottom: 60px;
+        }
+
+        .island-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .island-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .island-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+        }
+
+        .island-header h3 {
+            font-size: 26px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .island-count {
+            background: var(--soft-gold);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .province-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 25px;
+        }
+
+        .province-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .province-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary-blue), var(--secondary-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .province-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-lg);
+            transform: translateY(-5px);
+        }
+
+        .province-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .province-emoji {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .province-card:hover .province-emoji {
+            transform: scale(1.2);
+        }
+
+        .province-card h4 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .province-card .capital {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 15px;
+        }
+
+        .province-card .view-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            transition: gap 0.2s;
+        }
+
+        .province-card:hover .view-link {
+            gap: 10px;
+        }
+
+        /* INFO SECTION */
+        .info-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            margin-top: 50px;
+        }
+
+        .info-card {
+            text-align: center;
+            padding: 40px 30px;
+            background: var(--light-gray);
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .info-card:hover {
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .info-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 25px;
+            font-size: 32px;
+            color: var(--white);
+        }
+
+        .info-card h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+        }
+
+        .info-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.6;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .province-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .stats-grid,
+            .info-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .main-navigation {
+                display: none;
+            }
+
+            .main-navigation.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                box-shadow: var(--shadow-md);
+            }
+
+            .main-navigation.active ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .main-navigation.active a {
+                border-radius: 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .page-header h1 {
+                font-size: 32px;
+            }
+
+            .province-grid,
+            .stats-grid,
+            .info-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .island-filter {
+                flex-direction: column;
+            }
+
+            .filter-btn {
+                width: 100%;
+            }
+        }
+
+        /* UTILITY */
+        .hidden {
+            display: none !important;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 40px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/" class="nav-active">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <span>Provinsi</span>
+        </nav>
+    </div>
+</div>
+
+<!-- PAGE HEADER -->
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🗺️</div>
+            <h1>Provinsi di Indonesia</h1>
+            <p>Jelajahi informasi layanan publik di 38 provinsi Indonesia dari Sabang sampai Merauke</p>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="number">38</span>
+                <span class="label">Total Provinsi</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">514</span>
+                <span class="label">Kota/Kabupaten</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">7</span>
+                <span class="label">Pulau Besar</span>
+            </div>
+            <div class="stat-box">
+                <span class="number">34</span>
+                <span class="label">Ibukota Provinsi</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- FILTER SECTION -->
+<div class="filter-section">
+    <div class="container">
+        <div class="filter-header">
+            <h2>Cari Provinsi</h2>
+            <p>Filter berdasarkan pulau atau cari nama provinsi</p>
+        </div>
+
+        <div class="search-filter-box">
+            <div class="search-input-wrapper">
+                <input type="text" id="provinceSearch" placeholder="Ketik nama provinsi..." onkeyup="searchProvince()">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="island-filter">
+                <button class="filter-btn active" onclick="filterIsland('all')">Semua Provinsi</button>
+                <button class="filter-btn" onclick="filterIsland('sumatera')">🌴 Sumatera</button>
+                <button class="filter-btn" onclick="filterIsland('jawa')">🏙️ Jawa</button>
+                <button class="filter-btn" onclick="filterIsland('kalimantan')">🌳 Kalimantan</button>
+                <button class="filter-btn" onclick="filterIsland('sulawesi')">🏔️ Sulawesi</button>
+                <button class="filter-btn" onclick="filterIsland('nusa')">🏝️ Nusa Tenggara & Bali</button>
+                <button class="filter-btn" onclick="filterIsland('maluku')">🐚 Maluku</button>
+                <button class="filter-btn" onclick="filterIsland('papua')">🦜 Papua</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- PROVINCES SECTION -->
+<section class="provinces-section">
+    <div class="container">
+
+        <!-- SUMATERA -->
+        <div class="island-group" data-island="sumatera">
+            <div class="island-header">
+                <div class="island-icon">🌴</div>
+                <h3>Sumatera</h3>
+                <span class="island-count">10 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/aceh/'">
+                    <span class="province-emoji">🕌</span>
+                    <h4>Aceh</h4>
+                    <p class="capital">Ibukota: Banda Aceh</p>
+                    <a href="/provinsi/aceh/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sumatera-utara/'">
+                    <span class="province-emoji">🏔️</span>
+                    <h4>Sumatera Utara</h4>
+                    <p class="capital">Ibukota: Medan</p>
+                    <a href="/provinsi/sumatera-utara/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sumatera-barat/'">
+                    <span class="province-emoji">🏛️</span>
+                    <h4>Sumatera Barat</h4>
+                    <p class="capital">Ibukota: Padang</p>
+                    <a href="/provinsi/sumatera-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/riau/'">
+                    <span class="province-emoji">🛢️</span>
+                    <h4>Riau</h4>
+                    <p class="capital">Ibukota: Pekanbaru</p>
+                    <a href="/provinsi/riau/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/kepulauan-riau/'">
+                    <span class="province-emoji">⚓</span>
+                    <h4>Kepulauan Riau</h4>
+                    <p class="capital">Ibukota: Tanjung Pinang</p>
+                    <a href="/provinsi/kepulauan-riau/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/jambi/'">
+                    <span class="province-emoji">🌾</span>
+                    <h4>Jambi</h4>
+                    <p class="capital">Ibukota: Jambi</p>
+                    <a href="/provinsi/jambi/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sumatera-selatan/'">
+                    <span class="province-emoji">🏛️</span>
+                    <h4>Sumatera Selatan</h4>
+                    <p class="capital">Ibukota: Palembang</p>
+                    <a href="/provinsi/sumatera-selatan/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/bangka-belitung/'">
+                    <span class="province-emoji">⛏️</span>
+                    <h4>Bangka Belitung</h4>
+                    <p class="capital">Ibukota: Pangkal Pinang</p>
+                    <a href="/provinsi/bangka-belitung/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/bengkulu/'">
+                    <span class="province-emoji">🏖️</span>
+                    <h4>Bengkulu</h4>
+                    <p class="capital">Ibukota: Bengkulu</p>
+                    <a href="/provinsi/bengkulu/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/lampung/'">
+                    <span class="province-emoji">🌋</span>
+                    <h4>Lampung</h4>
+                    <p class="capital">Ibukota: Bandar Lampung</p>
+                    <a href="/provinsi/lampung/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- JAWA -->
+        <div class="island-group" data-island="jawa">
+            <div class="island-header">
+                <div class="island-icon">🏙️</div>
+                <h3>Jawa</h3>
+                <span class="island-count">6 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/dki-jakarta/'">
+                    <span class="province-emoji">🏙️</span>
+                    <h4>DKI Jakarta</h4>
+                    <p class="capital">Ibukota: Jakarta</p>
+                    <a href="/provinsi/dki-jakarta/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/banten/'">
+                    <span class="province-emoji">🏭</span>
+                    <h4>Banten</h4>
+                    <p class="capital">Ibukota: Serang</p>
+                    <a href="/provinsi/banten/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/jawa-barat/'">
+                    <span class="province-emoji">⛰️</span>
+                    <h4>Jawa Barat</h4>
+                    <p class="capital">Ibukota: Bandung</p>
+                    <a href="/provinsi/jawa-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/jawa-tengah/'">
+                    <span class="province-emoji">🏯</span>
+                    <h4>Jawa Tengah</h4>
+                    <p class="capital">Ibukota: Semarang</p>
+                    <a href="/provinsi/jawa-tengah/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/di-yogyakarta/'">
+                    <span class="province-emoji">🛕</span>
+                    <h4>DI Yogyakarta</h4>
+                    <p class="capital">Ibukota: Yogyakarta</p>
+                    <a href="/provinsi/di-yogyakarta/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/jawa-timur/'">
+                    <span class="province-emoji">🌊</span>
+                    <h4>Jawa Timur</h4>
+                    <p class="capital">Ibukota: Surabaya</p>
+                    <a href="/provinsi/jawa-timur/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- KALIMANTAN -->
+        <div class="island-group" data-island="kalimantan">
+            <div class="island-header">
+                <div class="island-icon">🌳</div>
+                <h3>Kalimantan</h3>
+                <span class="island-count">5 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/kalimantan-barat/'">
+                    <span class="province-emoji">🌴</span>
+                    <h4>Kalimantan Barat</h4>
+                    <p class="capital">Ibukota: Pontianak</p>
+                    <a href="/provinsi/kalimantan-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/kalimantan-tengah/'">
+                    <span class="province-emoji">🦧</span>
+                    <h4>Kalimantan Tengah</h4>
+                    <p class="capital">Ibukota: Palangkaraya</p>
+                    <a href="/provinsi/kalimantan-tengah/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/kalimantan-selatan/'">
+                    <span class="province-emoji">🏞️</span>
+                    <h4>Kalimantan Selatan</h4>
+                    <p class="capital">Ibukota: Banjarmasin</p>
+                    <a href="/provinsi/kalimantan-selatan/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/kalimantan-timur/'">
+                    <span class="province-emoji">⛽</span>
+                    <h4>Kalimantan Timur</h4>
+                    <p class="capital">Ibukota: Samarinda</p>
+                    <a href="/provinsi/kalimantan-timur/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/kalimantan-utara/'">
+                    <span class="province-emoji">🌲</span>
+                    <h4>Kalimantan Utara</h4>
+                    <p class="capital">Ibukota: Tanjung Selor</p>
+                    <a href="/provinsi/kalimantan-utara/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- SULAWESI -->
+        <div class="island-group" data-island="sulawesi">
+            <div class="island-header">
+                <div class="island-icon">🏔️</div>
+                <h3>Sulawesi</h3>
+                <span class="island-count">6 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/sulawesi-utara/'">
+                    <span class="province-emoji">🌋</span>
+                    <h4>Sulawesi Utara</h4>
+                    <p class="capital">Ibukota: Manado</p>
+                    <a href="/provinsi/sulawesi-utara/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sulawesi-tengah/'">
+                    <span class="province-emoji">🏝️</span>
+                    <h4>Sulawesi Tengah</h4>
+                    <p class="capital">Ibukota: Palu</p>
+                    <a href="/provinsi/sulawesi-tengah/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sulawesi-selatan/'">
+                    <span class="province-emoji">⛵</span>
+                    <h4>Sulawesi Selatan</h4>
+                    <p class="capital">Ibukota: Makassar</p>
+                    <a href="/provinsi/sulawesi-selatan/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sulawesi-tenggara/'">
+                    <span class="province-emoji">🏖️</span>
+                    <h4>Sulawesi Tenggara</h4>
+                    <p class="capital">Ibukota: Kendari</p>
+                    <a href="/provinsi/sulawesi-tenggara/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/gorontalo/'">
+                    <span class="province-emoji">🐟</span>
+                    <h4>Gorontalo</h4>
+                    <p class="capital">Ibukota: Gorontalo</p>
+                    <a href="/provinsi/gorontalo/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/sulawesi-barat/'">
+                    <span class="province-emoji">🌄</span>
+                    <h4>Sulawesi Barat</h4>
+                    <p class="capital">Ibukota: Mamuju</p>
+                    <a href="/provinsi/sulawesi-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- NUSA TENGGARA & BALI -->
+        <div class="island-group" data-island="nusa">
+            <div class="island-header">
+                <div class="island-icon">🏝️</div>
+                <h3>Nusa Tenggara & Bali</h3>
+                <span class="island-count">3 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/bali/'">
+                    <span class="province-emoji">🏖️</span>
+                    <h4>Bali</h4>
+                    <p class="capital">Ibukota: Denpasar</p>
+                    <a href="/provinsi/bali/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/nusa-tenggara-barat/'">
+                    <span class="province-emoji">⛱️</span>
+                    <h4>Nusa Tenggara Barat</h4>
+                    <p class="capital">Ibukota: Mataram</p>
+                    <a href="/provinsi/nusa-tenggara-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/nusa-tenggara-timur/'">
+                    <span class="province-emoji">🦎</span>
+                    <h4>Nusa Tenggara Timur</h4>
+                    <p class="capital">Ibukota: Kupang</p>
+                    <a href="/provinsi/nusa-tenggara-timur/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- MALUKU -->
+        <div class="island-group" data-island="maluku">
+            <div class="island-header">
+                <div class="island-icon">🐚</div>
+                <h3>Maluku</h3>
+                <span class="island-count">2 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/maluku/'">
+                    <span class="province-emoji">🏝️</span>
+                    <h4>Maluku</h4>
+                    <p class="capital">Ibukota: Ambon</p>
+                    <a href="/provinsi/maluku/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/maluku-utara/'">
+                    <span class="province-emoji">🌴</span>
+                    <h4>Maluku Utara</h4>
+                    <p class="capital">Ibukota: Sofifi</p>
+                    <a href="/provinsi/maluku-utara/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- PAPUA -->
+        <div class="island-group" data-island="papua">
+            <div class="island-header">
+                <div class="island-icon">🦜</div>
+                <h3>Papua</h3>
+                <span class="island-count">6 Provinsi</span>
+            </div>
+            <div class="province-grid">
+                <div class="province-card" onclick="location.href='/provinsi/papua/'">
+                    <span class="province-emoji">🏔️</span>
+                    <h4>Papua</h4>
+                    <p class="capital">Ibukota: Jayapura</p>
+                    <a href="/provinsi/papua/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/papua-barat/'">
+                    <span class="province-emoji">🌊</span>
+                    <h4>Papua Barat</h4>
+                    <p class="capital">Ibukota: Manokwari</p>
+                    <a href="/provinsi/papua-barat/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/papua-tengah/'">
+                    <span class="province-emoji">⛰️</span>
+                    <h4>Papua Tengah</h4>
+                    <p class="capital">Ibukota: Nabire</p>
+                    <a href="/provinsi/papua-tengah/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/papua-pegunungan/'">
+                    <span class="province-emoji">🏔️</span>
+                    <h4>Papua Pegunungan</h4>
+                    <p class="capital">Ibukota: Jayawijaya</p>
+                    <a href="/provinsi/papua-pegunungan/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/papua-selatan/'">
+                    <span class="province-emoji">🌳</span>
+                    <h4>Papua Selatan</h4>
+                    <p class="capital">Ibukota: Merauke</p>
+                    <a href="/provinsi/papua-selatan/" class="view-link">Lihat Detail →</a>
+                </div>
+
+                <div class="province-card" onclick="location.href='/provinsi/papua-barat-daya/'">
+                    <span class="province-emoji">🏝️</span>
+                    <h4>Papua Barat Daya</h4>
+                    <p class="capital">Ibukota: Sorong</p>
+                    <a href="/provinsi/papua-barat-daya/" class="view-link">Lihat Detail →</a>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<!-- INFO SECTION -->
+<section class="info-section">
+    <div class="container">
+        <h2 class="section-title">Mengapa Memilih Berdasarkan Provinsi?</h2>
+        <p class="section-subtitle">Setiap provinsi memiliki keunikan layanan dan prosedur yang berbeda</p>
+        
+        <div class="info-grid">
+            <div class="info-card">
+                <div class="info-icon">📍</div>
+                <h3>Informasi Lokal</h3>
+                <p>Panduan lengkap layanan publik yang disesuaikan dengan regulasi dan kebijakan di setiap provinsi</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">🏛️</div>
+                <h3>Instansi Terkait</h3>
+                <p>Daftar lengkap kantor layanan pemerintah, alamat, dan kontak di provinsi Anda</p>
+            </div>
+
+            <div class="info-card">
+                <div class="info-icon">📋</div>
+                <h3>Persyaratan Spesifik</h3>
+                <p>Dokumen dan persyaratan yang sesuai dengan aturan daerah masing-masing provinsi</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/pencarian/">Pencarian</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                    <li><a href="/layanan/pendidikan/">Pendidikan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                    <li><a href="/tentang/kontak/">Kontak</a></li>
+                    <li><a href="/tentang/faq/">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/panduan/">Panduan</a></li>
+                    <li><a href="/artikel/">Artikel</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('active');
+}
+
+// Filter by island
+function filterIsland(island) {
+    // Update active button
+    const buttons = document.querySelectorAll('.filter-btn');
+    buttons.forEach(btn => btn.classList.remove('active'));
+    event.target.classList.add('active');
+
+    // Show/hide island groups
+    const groups = document.querySelectorAll('.island-group');
+    
+    if (island === 'all') {
+        groups.forEach(group => group.style.display = 'block');
+    } else {
+        groups.forEach(group => {
+            if (group.dataset.island === island) {
+                group.style.display = 'block';
+            } else {
+                group.style.display = 'none';
+            }
+        });
+    }
+
+    // Clear search
+    document.getElementById('provinceSearch').value = '';
+}
+
+// Search province
+function searchProvince() {
+    const input = document.getElementById('provinceSearch');
+    const filter = input.value.toLowerCase();
+    const cards = document.querySelectorAll('.province-card');
+    const groups = document.querySelectorAll('.island-group');
+
+    if (filter === '') {
+        // Reset: show all if no active filter
+        const activeBtn = document.querySelector('.filter-btn.active');
+        if (activeBtn && activeBtn.textContent.includes('Semua')) {
+            groups.forEach(group => group.style.display = 'block');
+        }
+        cards.forEach(card => card.style.display = 'block');
+        return;
+    }
+
+    // Show all groups when searching
+    groups.forEach(group => group.style.display = 'block');
+
+    // Filter cards
+    cards.forEach(card => {
+        const provinceName = card.querySelector('h4').textContent.toLowerCase();
+        const capital = card.querySelector('.capital').textContent.toLowerCase();
+        
+        if (provinceName.includes(filter) || capital.includes(filter)) {
+            card.style.display = 'block';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+
+    // Hide empty groups
+    groups.forEach(group => {
+        const visibleCards = group.querySelectorAll('.province-card[style="display: block;"]');
+        if (visibleCards.length === 0) {
+            group.style.display = 'none';
+        }
+    });
+}
+
+// Close mobile menu when clicking outside
+document.addEventListener('click', function(event) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    
+    if (nav.classList.contains('active') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        nav.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

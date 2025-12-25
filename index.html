@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LayananPublik.com - Portal Layanan Publik Indonesia</title>
+    <meta name="description" content="Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota">
+    <meta name="keywords" content="layanan publik, indonesia, ktp, bpjs, samsat, npwp, pemerintah">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/" class="nav-active">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero-section" role="region" aria-label="Hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-badge">
+                🏛️ Portal Nasional
+            </div>
+            <h1>Portal Layanan Publik Indonesia</h1>
+            <p class="hero-description">Panduan lengkap dan terpercaya untuk mengakses layanan pemerintah di seluruh Indonesia</p>
+            
+            <div class="search-box">
+                <form action="/pencarian/" method="get" role="search" class="search-form">
+                    <input type="search" name="q" placeholder="Cari layanan, provinsi, atau kota..." aria-label="Pencarian">
+                    <button type="submit">🔍 Cari</button>
+                </form>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <span class="stat-number">38</span>
+                    <span class="stat-label">Provinsi</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">514</span>
+                    <span class="stat-label">Kota/Kabupaten</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">100+</span>
+                    <span class="stat-label">Jenis Layanan</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- QUICK ACCESS -->
+<section class="quick-access-section" role="region" aria-labelledby="quick-access-title">
+    <div class="container">
+        <div class="quick-access-grid">
+            <div class="access-card" onclick="location.href='/provinsi/'">
+                <div class="card-icon">🗺️</div>
+                <h3>Provinsi</h3>
+                <p>Jelajahi layanan publik berdasarkan provinsi di seluruh Indonesia</p>
+                <a href="/provinsi/" class="card-link">Lihat Semua Provinsi →</a>
+            </div>
+            
+            <div class="access-card" onclick="location.href='/kota/'">
+                <div class="card-icon">🏙️</div>
+                <h3>Kota</h3>
+                <p>Temukan informasi layanan di kota atau kabupaten Anda</p>
+                <a href="/kota/" class="card-link">Lihat Semua Kota →</a>
+            </div>
+            
+            <div class="access-card" onclick="location.href='/layanan/'">
+                <div class="card-icon">📋</div>
+                <h3>Layanan</h3>
+                <p>Cari berdasarkan kategori dan jenis layanan pemerintah</p>
+                <a href="/layanan/" class="card-link">Lihat Semua Layanan →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- POPULAR SERVICES -->
+<section class="popular-services-section" role="region" aria-labelledby="popular-title">
+    <div class="container">
+        <h2 id="popular-title" class="section-title">Layanan Paling Dicari</h2>
+        <p class="section-subtitle">Akses cepat ke layanan publik yang paling sering digunakan oleh masyarakat Indonesia</p>
+        
+        <div class="service-grid">
+            <div class="service-card" onclick="location.href='/layanan/identitas/ktp/'">
+                <div class="service-icon">🪪</div>
+                <h3>KTP</h3>
+                <p>Kartu Tanda Penduduk</p>
+                <a href="/layanan/identitas/ktp/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/kesehatan/bpjs/'">
+                <div class="service-icon">🏥</div>
+                <h3>BPJS</h3>
+                <p>Kesehatan & Ketenagakerjaan</p>
+                <a href="/layanan/kesehatan/bpjs/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/kendaraan/samsat/'">
+                <div class="service-icon">🚗</div>
+                <h3>SAMSAT</h3>
+                <p>Pajak Kendaraan Bermotor</p>
+                <a href="/layanan/kendaraan/samsat/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/pajak/npwp/'">
+                <div class="service-icon">💳</div>
+                <h3>NPWP</h3>
+                <p>Nomor Pokok Wajib Pajak</p>
+                <a href="/layanan/pajak/npwp/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/kendaraan/sim/'">
+                <div class="service-icon">🚘</div>
+                <h3>SIM</h3>
+                <p>Surat Izin Mengemudi</p>
+                <a href="/layanan/kendaraan/sim/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/identitas/akta-kelahiran/'">
+                <div class="service-icon">👶</div>
+                <h3>Akta Kelahiran</h3>
+                <p>Dokumen Kependudukan</p>
+                <a href="/layanan/identitas/akta-kelahiran/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/identitas/kartu-keluarga/'">
+                <div class="service-icon">👨‍👩‍👧‍👦</div>
+                <h3>Kartu Keluarga</h3>
+                <p>Dokumen Keluarga</p>
+                <a href="/layanan/identitas/kartu-keluarga/">Pelajari Selengkapnya</a>
+            </div>
+            
+            <div class="service-card" onclick="location.href='/layanan/imigrasi/paspor/'">
+                <div class="service-icon">🛂</div>
+                <h3>Paspor</h3>
+                <p>Dokumen Perjalanan</p>
+                <a href="/layanan/imigrasi/paspor/">Pelajari Selengkapnya</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DOCUMENT FORMATS -->
+<section class="document-section" role="region" aria-labelledby="document-title">
+    <div class="container">
+        <h2 id="document-title" class="section-title">Format Dokumen</h2>
+        <p class="section-subtitle">Template dan contoh format dokumen administrasi yang sering digunakan</p>
+        
+        <div class="document-grid">
+            <div class="document-card" onclick="location.href='/format-dokumen/surat-keterangan/'">
+                <div style="font-size: 48px; margin-bottom: 20px;">📄</div>
+                <h3>Surat Keterangan</h3>
+                <p>Template berbagai jenis surat keterangan resmi</p>
+                <a href="/format-dokumen/surat-keterangan/">Lihat Template</a>
+            </div>
+            
+            <div class="document-card" onclick="location.href='/format-dokumen/formulir/'">
+                <div style="font-size: 48px; margin-bottom: 20px;">📝</div>
+                <h3>Formulir</h3>
+                <p>Formulir pendaftaran dan pengajuan layanan</p>
+                <a href="/format-dokumen/formulir/">Lihat Template</a>
+            </div>
+            
+            <div class="document-card" onclick="location.href='/format-dokumen/permohonan/'">
+                <div style="font-size: 48px; margin-bottom: 20px;">📋</div>
+                <h3>Surat Permohonan</h3>
+                <p>Format surat permohonan administrasi</p>
+                <a href="/format-dokumen/permohonan/">Lihat Template</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TOOLS SECTION -->
+<section class="tools-section" role="region" aria-labelledby="tools-title">
+    <div class="container">
+        <h2 id="tools-title" class="section-title">Cek & Hitung</h2>
+        <p class="section-subtitle">Tools dan kalkulator untuk membantu perhitungan dan pengecekan dokumen</p>
+        
+        <div class="tools-grid">
+            <div class="tool-card" onclick="location.href='/cek-hitung/kalkulator-pajak/'">
+                <div class="tool-icon">🧮</div>
+                <h3>Kalkulator Pajak</h3>
+                <p>Hitung estimasi pajak penghasilan dan PBB</p>
+                <a href="/cek-hitung/kalkulator-pajak/">Gunakan Tool</a>
+            </div>
+            
+            <div class="tool-card" onclick="location.href='/cek-hitung/cek-nik/'">
+                <div class="tool-icon">🔍</div>
+                <h3>Cek NIK</h3>
+                <p>Validasi dan cek nomor induk kependudukan</p>
+                <a href="/cek-hitung/cek-nik/">Gunakan Tool</a>
+            </div>
+            
+            <div class="tool-card" onclick="location.href='/cek-hitung/estimasi-biaya/'">
+                <div class="tool-icon">💰</div>
+                <h3>Estimasi Biaya</h3>
+                <p>Perkiraan biaya pengurusan berbagai layanan</p>
+                <a href="/cek-hitung/estimasi-biaya/">Gunakan Tool</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- DISCLAIMER -->
+<section class="disclaimer-section" role="region" aria-labelledby="disclaimer-title">
+    <div class="container">
+        <div class="disclaimer-content">
+            <div class="disclaimer-icon">ℹ️</div>
+            <h2 id="disclaimer-title">Penting untuk Diketahui</h2>
+            <p><strong>LayananPublik.com</strong> adalah portal informasi independen yang menyediakan panduan dan informasi umum tentang layanan publik di Indonesia.</p>
+            <p>Website ini <strong>bukan website resmi pemerintah</strong> dan tidak berafiliasi dengan instansi pemerintah manapun.</p>
+            <p>Untuk layanan resmi dan transaksi pemerintah, silakan kunjungi website resmi instansi terkait atau datang langsung ke kantor pelayanan.</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/pencarian/">Pencarian</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                    <li><a href="/layanan/pendidikan/">Pendidikan</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                    <li><a href="/tentang/kontak/">Kontak</a></li>
+                    <li><a href="/tentang/faq/">FAQ</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/panduan/">Panduan</a></li>
+                    <li><a href="/artikel/">Artikel</a></li>
+                    <li><a href="/sitemap.xml">Sitemap</a></li>
+                </ul>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+</body>
+</html>

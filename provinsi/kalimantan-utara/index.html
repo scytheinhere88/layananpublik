@@ -1,0 +1,1011 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Provinsi Kalimantan Utara - Layanan Publik & Informasi Lengkap | LayananPublik.com</title>
+    <meta name="description" content="Panduan lengkap layanan publik Provinsi Kalimantan Utara - kabupaten/kota, kantor pemerintahan, dan informasi administrasi di Kalimantan Utara" />
+    <meta name="keywords" content="kalimantan utara, tarakan, layanan publik kalimantan utara, kabupaten kalimantan utara, kota kalimantan utara" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #0B3C5D;
+            --secondary-blue: #164863;
+            --accent-blue: #1a5a7f;
+            --white: #FFFFFF;
+            --light-gray: #F2F4F6;
+            --medium-gray: #E5E7EB;
+            --soft-gold: #C9A24D;
+            --green: #10B981;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --border-color: #D1D5DB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(11, 60, 93, 0.15);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-size: 16px;
+            line-height: 1.6;
+            color: var(--text-primary);
+            background: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* HEADER & NAVIGATION */
+        .top-bar {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 13px;
+        }
+
+        .top-bar .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .site-header {
+            background: var(--white);
+            border-bottom: 3px solid var(--primary-blue);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .site-branding {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .logo:hover {
+            opacity: 0.85;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        .site-name {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary-blue);
+        }
+
+        .site-tagline {
+            font-size: 11px;
+            color: var(--text-secondary);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .main-navigation ul {
+            display: flex;
+            list-style: none;
+            gap: 5px;
+            align-items: center;
+        }
+
+        .main-navigation a {
+            color: var(--text-primary);
+            text-decoration: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 15px;
+            transition: all 0.2s ease;
+            display: block;
+        }
+
+        .main-navigation a:hover {
+            background: var(--light-gray);
+            color: var(--primary-blue);
+        }
+
+        .main-navigation .nav-active {
+            background: var(--primary-blue);
+            color: var(--white);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: var(--primary-blue);
+            color: var(--white);
+            border: none;
+            padding: 10px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 18px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* BREADCRUMB */
+        .breadcrumb {
+            background: var(--light-gray);
+            padding: 15px 0;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .breadcrumb-nav {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 14px;
+        }
+
+        .breadcrumb-nav a {
+            color: var(--primary-blue);
+            text-decoration: none;
+            transition: opacity 0.2s;
+        }
+
+        .breadcrumb-nav a:hover {
+            opacity: 0.7;
+        }
+
+        .breadcrumb-nav span {
+            color: var(--text-secondary);
+        }
+
+        /* PROVINCE HERO */
+        .province-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 60px 0;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .province-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><rect width="1" height="1" fill="%23ffffff" opacity="0.05"/></svg>');
+            background-size: 50px 50px;
+            opacity: 0.3;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .hero-icon {
+            font-size: 120px;
+            line-height: 1;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .hero-text .tagline {
+            font-size: 20px;
+            opacity: 0.95;
+            margin-bottom: 20px;
+        }
+
+        .hero-meta {
+            display: flex;
+            gap: 30px;
+            font-size: 15px;
+        }
+
+        .hero-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* STATS BAR */
+        .stats-bar {
+            background: var(--white);
+            border-bottom: 1px solid var(--border-color);
+            padding: 40px 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+        }
+
+        .stat-box {
+            text-align: center;
+            padding: 25px 20px;
+            border-radius: 12px;
+            background: var(--light-gray);
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .stat-box:hover {
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .stat-box .icon {
+            font-size: 36px;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .stat-box .number {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            display: block;
+            margin-bottom: 8px;
+        }
+
+        .stat-box .label {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* SECTION TITLE */
+        .section-title {
+            font-size: 32px;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 15px;
+            color: var(--primary-blue);
+        }
+
+        .section-subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            font-size: 16px;
+            margin-bottom: 50px;
+        }
+
+        /* ABOUT SECTION */
+        .about-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .about-content {
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about-content p {
+            font-size: 17px;
+            line-height: 1.9;
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        /* DISTRICTS SECTION */
+        .districts-section {
+            padding: 80px 0;
+            background: var(--light-gray);
+        }
+
+        .district-type {
+            margin-bottom: 50px;
+        }
+
+        .district-type:last-child {
+            margin-bottom: 0;
+        }
+
+        .district-type-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+            padding-bottom: 15px;
+            border-bottom: 3px solid var(--primary-blue);
+        }
+
+        .type-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+        }
+
+        .district-type-header h3 {
+            font-size: 26px;
+            color: var(--primary-blue);
+            font-weight: 700;
+        }
+
+        .district-count {
+            background: var(--soft-gold);
+            color: var(--white);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-left: auto;
+        }
+
+        .district-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .district-card {
+            background: var(--white);
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            padding: 20px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .district-card:hover {
+            border-color: var(--primary-blue);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .district-card h4 {
+            font-size: 16px;
+            color: var(--primary-blue);
+            margin-bottom: 5px;
+            font-weight: 700;
+        }
+
+        .district-card .type-label {
+            font-size: 12px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        /* SERVICES SECTION */
+        .services-section {
+            padding: 80px 0;
+            background: var(--white);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .service-card {
+            background: var(--light-gray);
+            border: 2px solid var(--border-color);
+            border-radius: 16px;
+            padding: 35px 30px;
+            transition: all 0.3s;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary-blue);
+            background: var(--white);
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .service-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--white);
+            margin-bottom: 20px;
+        }
+
+        .service-card h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 12px;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: var(--text-secondary);
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        /* OFFICES SECTION */
+        .offices-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #F0F9FF, #E0F2FE);
+        }
+
+        .offices-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .office-card {
+            background: var(--white);
+            border-left: 5px solid var(--primary-blue);
+            border-radius: 12px;
+            padding: 30px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s;
+        }
+
+        .office-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-3px);
+        }
+
+        .office-card h3 {
+            font-size: 20px;
+            color: var(--primary-blue);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .office-info {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .office-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            color: var(--text-secondary);
+            font-size: 14px;
+        }
+
+        .office-info-item .icon {
+            font-size: 16px;
+            margin-top: 2px;
+            flex-shrink: 0;
+        }
+
+        /* FOOTER */
+        .site-footer {
+            background: var(--primary-blue);
+            color: var(--white);
+            padding: 60px 0 30px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 50px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            font-size: 18px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column li {
+            margin-bottom: 12px;
+        }
+
+        .footer-column a {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-block;
+        }
+
+        .footer-column a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            padding-top: 30px;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            margin-bottom: 8px;
+            font-size: 14px;
+            opacity: 0.9;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .district-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .services-grid,
+            .offices-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .mobile-menu-toggle {
+                display: block;
+            }
+
+            .main-navigation {
+                display: none;
+            }
+
+            .main-navigation.active {
+                display: block;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: var(--white);
+                box-shadow: var(--shadow-md);
+            }
+
+            .main-navigation.active ul {
+                flex-direction: column;
+                gap: 0;
+            }
+
+            .main-navigation.active a {
+                border-radius: 0;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .hero-content {
+                flex-direction: column;
+                text-align: center;
+                gap: 20px;
+            }
+
+            .hero-icon {
+                font-size: 80px;
+            }
+
+            .hero-text h1 {
+                font-size: 32px;
+            }
+
+            .hero-text .tagline {
+                font-size: 16px;
+            }
+
+            .hero-meta {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .district-grid,
+            .stats-grid,
+            .services-grid,
+            .offices-grid,
+            .footer-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* UTILITY */
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<!-- HEADER -->
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+            
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+            
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/" class="nav-active">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/provinsi/">Provinsi</a>
+            <span>›</span>
+            <span>Kalimantan Utara</span>
+        </nav>
+    </div>
+</div>
+
+<!-- PROVINCE HERO -->
+<section class="province-hero">
+    <div class="container">
+        <div class="hero-content">
+            <div class="hero-icon">🏞️</div>
+            <div class="hero-text">
+                <h1>Provinsi Kalimantan Utara</h1>
+                <p class="tagline">Informasi lengkap layanan publik di Kalimantan Utara</p>
+                <div class="hero-meta">
+                    <div class="hero-meta-item">
+                        <span>📍</span>
+                        <span>Ibukota: Tarakan</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span>🏘️</span>
+                        <span>4 Kabupaten/Kota</span>
+                    </div>
+                    <div class="hero-meta-item">
+                        <span>🌴</span>
+                        <span>Pulau Kalimantan</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+    <div class="container">
+        <div class="stats-grid">
+            <div class="stat-box">
+                <span class="icon">🏛️</span>
+                <span class="number">3</span>
+                <span class="label">Kabupaten</span>
+            </div>
+            <div class="stat-box">
+                <span class="icon">🏙️</span>
+                <span class="number">1</span>
+                <span class="label">Kota</span>
+            </div>
+            <div class="stat-box">
+                <span class="icon">📋</span>
+                <span class="number">25+</span>
+                <span class="label">Layanan Publik</span>
+            </div>
+            <div class="stat-box">
+                <span class="icon">🏢</span>
+                <span class="number">7+</span>
+                <span class="label">Instansi Utama</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ABOUT SECTION -->
+<section class="about-section">
+    <div class="container">
+        <h2 class="section-title">Tentang Provinsi Kalimantan Utara</h2>
+        <div class="about-content">
+            <p>Kalimantan Utara adalah provinsi di Pulau Kalimantan yang memiliki kekayaan alam dan budaya. Provinsi ini terdiri dari 4 kabupaten/kota dengan ibukota di Tarakan.</p>
+            <p>Kalimantan Utara dikenal dengan potensi hutan dan sumber daya alam yang melimpah serta layanan publik yang mendukung masyarakatnya.</p>
+        </div>
+    </div>
+</section>
+
+<!-- DISTRICTS SECTION -->
+<section class="districts-section">
+    <div class="container">
+        <h2 class="section-title">Kabupaten & Kota di Kalimantan Utara</h2>
+        <p class="section-subtitle">4 wilayah administratif di Provinsi Kalimantan Utara</p>
+
+        <!-- KOTA -->
+        <div class="district-type">
+            <div class="district-type-header">
+                <div class="type-icon">🏙️</div>
+                <h3>Kota</h3>
+                <span class="district-count">1 Kota</span>
+            </div>
+            <div class="district-grid">
+                <div class="district-card" onclick="location.href='/kota/kalimantan-utara/tarakan/'">
+                    <h4>Tarakan</h4>
+                    <p class="type-label">Ibukota Provinsi</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- KABUPATEN -->
+        <div class="district-type">
+            <div class="district-type-header">
+                <div class="type-icon">🏛️</div>
+                <h3>Kabupaten</h3>
+                <span class="district-count">3 Kabupaten</span>
+            </div>
+            <div class="district-grid">
+                <div class="district-card" onclick="location.href='/kota/kalimantan-utara/berau/'">
+                    <h4>Berau</h4>
+                    <p class="type-label">Kabupaten</p>
+                </div>
+                <div class="district-card" onclick="location.href='/kota/kalimantan-utara/malinau/'">
+                    <h4>Malinau</h4>
+                    <p class="type-label">Kabupaten</p>
+                </div>
+                <div class="district-card" onclick="location.href='/kota/kalimantan-utara/kuningan/'">
+                    <h4>Nunukan</h4>
+                    <p class="type-label">Kabupaten</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- SERVICES SECTION -->
+<section class="services-section">
+    <div class="container">
+        <h2 class="section-title">Layanan Publik Utama</h2>
+        <p class="section-subtitle">Layanan pemerintah yang tersedia di Provinsi Kalimantan Utara</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">🪪</div>
+                <h3>Kependudukan & Catatan Sipil</h3>
+                <p>Layanan KTP, Kartu Keluarga, Akta Kelahiran, Akta Kematian, dan administrasi kependudukan lainnya</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🏥</div>
+                <h3>Kesehatan & BPJS</h3>
+                <p>Layanan kesehatan, pendaftaran BPJS Kesehatan, Puskesmas, dan rumah sakit di seluruh Kalimantan Utara</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💰</div>
+                <h3>Pajak & Retribusi</h3>
+                <p>NPWP, Pajak Bumi dan Bangunan, Pajak Daerah, dan berbagai layanan perpajakan</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🚗</div>
+                <h3>Kendaraan Bermotor</h3>
+                <p>SIM, STNK, BPKB, SAMSAT, dan layanan kendaraan bermotor lainnya</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🎓</div>
+                <h3>Pendidikan</h3>
+                <p>NISN, beasiswa, legalisasi ijazah, dan layanan pendidikan di Kalimantan Utara</p>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">📜</div>
+                <h3>Perizinan Usaha</h3>
+                <p>IMB, SIUP, TDP, NIB, dan berbagai izin usaha untuk pelaku UMKM</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- OFFICES SECTION -->
+<section class="offices-section">
+    <div class="container">
+        <h2 class="section-title">Kantor Pemerintahan Kalimantan Utara</h2>
+        <p class="section-subtitle">Kontak dan informasi instansi pemerintah di Tarakan</p>
+
+        <div class="offices-grid">
+            <div class="office-card">
+                <h3>Pemerintah Provinsi Kalimantan Utara</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Jenderal Sudirman No. 1, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>(0551) 123456</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">🌐</span>
+                        <span>kaltara.go.id</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3>Disdukcapil Kalimantan Utara</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Jenderal Sudirman No. 10, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>(0551) 654321</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📋</span>
+                        <span>Layanan: KTP, KK, Akta</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3>BPJS Kesehatan Kalimantan Utara</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Jenderal Sudirman No. 20, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>1500 400</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📋</span>
+                        <span>Layanan: Pendaftaran, Iuran</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3>SAMSAT Tarakan</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Jenderal Sudirman No. 5, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>(0551) 789012</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📋</span>
+                        <span>Layanan: Pajak Kendaraan, STNK</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3>Kantor Wilayah DJP Kalimantan Utara</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Jenderal Sudirman No. 15, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>(0551) 345678</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📋</span>
+                        <span>Layanan: NPWP, Pajak</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="office-card">
+                <h3>Dinas Pendidikan Kalimantan Utara</h3>
+                <div class="office-info">
+                    <div class="office-info-item">
+                        <span class="icon">📍</span>
+                        <span>Jl. Sudirman No. 25, Tarakan</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📞</span>
+                        <span>(0551) 987654</span>
+                    </div>
+                    <div class="office-info-item">
+                        <span class="icon">📋</span>
+                        <span>Layanan: NISN, Beasiswa</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+function toggleMenu() {
+    const nav = document.getElementById('mainNav');
+    nav.classList.toggle('active');
+}
+
+document.addEventListener('click', function(event) {
+    const nav = document.getElementById('mainNav');
+    const toggle = document.querySelector('.mobile-menu-toggle');
+    
+    if (nav.classList.contains('active') && !nav.contains(event.target) && !toggle.contains(event.target)) {
+        nav.classList.remove('active');
+    }
+});
+</script>
+
+</body>
+</html>

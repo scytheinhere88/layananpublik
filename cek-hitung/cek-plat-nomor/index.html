@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Plat Nomor Kendaraan - Asal Daerah | LayananPublik.com</title>
+    <meta name="description" content="Cek asal daerah dan informasi dari plat nomor kendaraan">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            text-transform: uppercase;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-container.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            align-items: center;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .plat-display {
+            background: white;
+            border: 3px solid #000;
+            border-radius: 8px;
+            padding: 16px 24px;
+            text-align: center;
+            font-size: 32px;
+            font-weight: 700;
+            color: #000;
+            margin: 20px 0;
+            letter-spacing: 4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Cek Plat Nomor</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🚗</div>
+            <h1>Cek Plat Nomor Kendaraan</h1>
+            <p>Cek asal daerah dan informasi dari plat nomor kendaraan</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang Plat Nomor Kendaraan</h3>
+            <p>Plat nomor kendaraan bermotor di Indonesia menggunakan kombinasi huruf dan angka yang menunjukkan asal daerah kendaraan terdaftar.</p>
+            <p><strong>Format Plat Nomor:</strong></p>
+            <p>Kode Daerah - Nomor Seri - Kode Seri Akhir</p>
+            <p>Contoh: B 1234 ABC (B = DKI Jakarta)</p>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Plat Nomor</h2>
+
+            <form id="platForm">
+                <div class="form-group">
+                    <label for="platInput">Kode Plat Nomor (1-2 huruf)</label>
+                    <input type="text" id="platInput" placeholder="Contoh: B, D, L, dll" required>
+                    <small style="color: #6b7280; font-size: 14px;">Masukkan kode huruf plat nomor kendaraan (tanpa nomor seri)</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">✅ Cek Plat Nomor</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Pencarian</h2>
+                <div class="plat-display" id="platDisplay">-</div>
+                <div class="result-item">
+                    <span>Kode Plat:</span>
+                    <span id="kodePlat">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Provinsi:</span>
+                    <span id="provinsi">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Kota/Kabupaten:</span>
+                    <span id="kotaKab">-</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+const platNomorData = {
+    'A': { provinsi: 'Banten', kota: 'Kota/Kab. di Banten (Rangkasbitung, Pandeglang, Lebak, Serang)' },
+    'B': { provinsi: 'DKI Jakarta', kota: 'Seluruh DKI Jakarta' },
+    'D': { provinsi: 'Jawa Barat', kota: 'Bandung dan sekitarnya' },
+    'E': { provinsi: 'Jawa Barat', kota: 'Cirebon' },
+    'F': { provinsi: 'Jawa Barat', kota: 'Bogor, Depok, Cianjur, Sukabumi' },
+    'T': { provinsi: 'Jawa Barat', kota: 'Purwakarta, Subang, Karawang' },
+    'Z': { provinsi: 'Jawa Barat', kota: 'Garut, Tasikmalaya, Ciamis' },
+    'G': { provinsi: 'Jawa Tengah', kota: 'Brebes, Tegal, Pemalang' },
+    'H': { provinsi: 'Jawa Tengah', kota: 'Semarang' },
+    'K': { provinsi: 'Jawa Tengah', kota: 'Pekalongan, Batang' },
+    'R': { provinsi: 'Jawa Tengah', kota: 'Banyumas, Purbalingga, Cilacap' },
+    'AA': { provinsi: 'Jawa Tengah', kota: 'Purworejo, Kebumen, Magelang' },
+    'AD': { provinsi: 'Jawa Tengah', kota: 'Surakarta (Solo), Boyolali, Sukoharjo' },
+    'L': { provinsi: 'Jawa Timur', kota: 'Surabaya' },
+    'M': { provinsi: 'Jawa Timur', kota: 'Madura' },
+    'N': { provinsi: 'Jawa Timur', kota: 'Malang, Batu' },
+    'P': { provinsi: 'Jawa Timur', kota: 'Besuki' },
+    'S': { provinsi: 'Jawa Timur', kota: 'Bojonegoro, Tuban' },
+    'W': { provinsi: 'Jawa Timur', kota: 'Gresik, Sidoarjo' },
+    'AG': { provinsi: 'Jawa Timur', kota: 'Kediri, Tulungagung, Trenggalek' },
+    'AE': { provinsi: 'Jawa Timur', kota: 'Ngawi, Madiun, Pacitan' },
+    'AB': { provinsi: 'DI Yogyakarta', kota: 'Yogyakarta dan sekitarnya' },
+    'DK': { provinsi: 'Bali', kota: 'Denpasar' },
+    'DR': { provinsi: 'Nusa Tenggara Barat', kota: 'Lombok (Mataram)' },
+    'EB': { provinsi: 'Nusa Tenggara Timur', kota: 'Kupang' },
+    'ED': { provinsi: 'Nusa Tenggara Timur', kota: 'Ende, Flores' },
+    'BL': { provinsi: 'Aceh', kota: 'Banda Aceh' },
+    'BK': { provinsi: 'Sumatera Utara', kota: 'Medan' },
+    'BB': { provinsi: 'Sumatera Utara', kota: 'Tapanuli' },
+    'BA': { provinsi: 'Sumatera Barat', kota: 'Padang' },
+    'BM': { provinsi: 'Riau', kota: 'Pekanbaru' },
+    'BH': { provinsi: 'Jambi', kota: 'Jambi' },
+    'BG': { provinsi: 'Sumatera Selatan', kota: 'Palembang' },
+    'BP': { provinsi: 'Kepulauan Riau', kota: 'Batam, Tanjung Pinang' },
+    'BN': { provinsi: 'Kepulauan Bangka Belitung', kota: 'Pangkal Pinang' },
+    'BE': { provinsi: 'Lampung', kota: 'Bandar Lampung' },
+    'BD': { provinsi: 'Bengkulu', kota: 'Bengkulu' },
+    'DA': { provinsi: 'Kalimantan Selatan', kota: 'Banjarmasin' },
+    'KB': { provinsi: 'Kalimantan Barat', kota: 'Pontianak' },
+    'KH': { provinsi: 'Kalimantan Tengah', kota: 'Palangkaraya' },
+    'KT': { provinsi: 'Kalimantan Timur', kota: 'Samarinda, Balikpapan' },
+    'KU': { provinsi: 'Kalimantan Utara', kota: 'Tarakan' },
+    'DB': { provinsi: 'Sulawesi Utara', kota: 'Manado' },
+    'DN': { provinsi: 'Sulawesi Tengah', kota: 'Palu' },
+    'DD': { provinsi: 'Sulawesi Selatan', kota: 'Makassar' },
+    'DT': { provinsi: 'Sulawesi Tenggara', kota: 'Kendari' },
+    'DM': { provinsi: 'Gorontalo', kota: 'Gorontalo' },
+    'DC': { provinsi: 'Sulawesi Barat', kota: 'Mamuju' },
+    'DL': { provinsi: 'Maluku Utara', kota: 'Ternate, Sofifi' },
+    'DE': { provinsi: 'Maluku', kota: 'Ambon' },
+    'PA': { provinsi: 'Papua', kota: 'Jayapura' },
+    'PB': { provinsi: 'Papua Barat', kota: 'Manokwari' }
+};
+
+document.getElementById('platForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const platInput = document.getElementById('platInput').value.trim().toUpperCase();
+    const resultContainer = document.getElementById('resultContainer');
+
+    const platInfo = platNomorData[platInput];
+
+    if (!platInfo) {
+        resultContainer.classList.add('show', 'error');
+        resultContainer.classList.remove('show');
+        setTimeout(() => resultContainer.classList.add('show'), 10);
+
+        document.getElementById('platDisplay').textContent = platInput;
+        document.getElementById('kodePlat').textContent = platInput;
+        document.getElementById('provinsi').textContent = 'Tidak Ditemukan';
+        document.getElementById('kotaKab').textContent = 'Kode plat tidak terdaftar';
+
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    resultContainer.classList.remove('error');
+    resultContainer.classList.add('show');
+
+    document.getElementById('platDisplay').textContent = platInput;
+    document.getElementById('kodePlat').textContent = platInput;
+    document.getElementById('provinsi').textContent = platInfo.provinsi;
+    document.getElementById('kotaKab').textContent = platInfo.kota;
+
+    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.getElementById('platInput').addEventListener('input', function() {
+    this.value = this.value.toUpperCase().replace(/[^A-Z]/g, '');
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimasi Biaya Notaris - Jual Beli, Pendirian PT, AJB | LayananPublik.com</title>
+    <meta name="description" content="Hitung estimasi biaya jasa notaris untuk berbagai keperluan">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group select, .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus, .form-group input:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .detail-list {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-list h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .detail-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 8px;
+        }
+
+        #nilaiTransaksiGroup {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Estimasi Biaya Notaris</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">⚖️</div>
+            <h1>Estimasi Biaya Notaris</h1>
+            <p>Hitung estimasi biaya jasa notaris untuk berbagai keperluan</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang Biaya Notaris</h3>
+            <p>Biaya notaris diatur dalam Peraturan Menteri Hukum dan HAM, namun dalam praktiknya dapat bervariasi tergantung kompleksitas dokumen dan wilayah.</p>
+            <p><strong>Layanan Notaris yang Umum:</strong></p>
+            <ul>
+                <li><strong>Akta Jual Beli (AJB):</strong> Dokumen jual beli tanah/properti</li>
+                <li><strong>Pendirian PT:</strong> Pendirian Perseroan Terbatas</li>
+                <li><strong>Pendirian CV:</strong> Pendirian Comanditer Vennootschap</li>
+                <li><strong>Perjanjian:</strong> Berbagai jenis perjanjian bisnis</li>
+                <li><strong>Surat Kuasa:</strong> Pemberian kuasa hukum</li>
+                <li><strong>Legalisasi:</strong> Pengesahan dokumen</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Pilih Jenis Layanan</h2>
+
+            <form id="notarisForm">
+                <div class="form-group">
+                    <label for="jenisLayanan">Jenis Layanan Notaris</label>
+                    <select id="jenisLayanan" required>
+                        <option value="">-- Pilih Jenis Layanan --</option>
+                        <option value="ajb">Akta Jual Beli (AJB) Tanah/Properti</option>
+                        <option value="pt">Pendirian PT</option>
+                        <option value="cv">Pendirian CV</option>
+                        <option value="perjanjian">Pembuatan Perjanjian</option>
+                        <option value="kuasa">Surat Kuasa</option>
+                        <option value="legalisasi">Legalisasi Dokumen</option>
+                    </select>
+                </div>
+
+                <div class="form-group" id="nilaiTransaksiGroup">
+                    <label for="nilaiTransaksi">Nilai Transaksi/Objek (Rp)</label>
+                    <input type="number" id="nilaiTransaksi" placeholder="Contoh: 500000000">
+                    <small style="color: #6b7280; font-size: 14px;">Masukkan nilai transaksi untuk perhitungan biaya</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">💰 Hitung Estimasi</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Estimasi Biaya</h2>
+                <div class="result-item">
+                    <span>Jenis Layanan:</span>
+                    <span id="displayJenis">-</span>
+                </div>
+                <div class="result-item" id="nilaiObjekRow" style="display: none;">
+                    <span>Nilai Objek:</span>
+                    <span id="displayNilai">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Estimasi Biaya Notaris:</span>
+                    <strong id="totalBiaya">Rp 0</strong>
+                </div>
+
+                <div class="detail-list">
+                    <h4>⚠️ Catatan Penting:</h4>
+                    <ul>
+                        <li>Biaya ini adalah estimasi dan dapat bervariasi antar notaris</li>
+                        <li>Biaya dapat berbeda tergantung lokasi dan kompleksitas dokumen</li>
+                        <li>Tanyakan rincian biaya lengkap kepada notaris yang dituju</li>
+                        <li>Pastikan notaris memiliki izin resmi dari Kementerian Hukum dan HAM</li>
+                        <li>Minta kwitansi resmi untuk setiap pembayaran</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+const namaLayanan = {
+    'ajb': 'Akta Jual Beli (AJB) Tanah/Properti',
+    'pt': 'Pendirian PT',
+    'cv': 'Pendirian CV',
+    'perjanjian': 'Pembuatan Perjanjian',
+    'kuasa': 'Surat Kuasa',
+    'legalisasi': 'Legalisasi Dokumen'
+};
+
+const biayaNotaris = {
+    'ajb': { type: 'persentase', nilai: 1, min: 2500000 },
+    'pt': { type: 'fixed', nilai: 5000000 },
+    'cv': { type: 'fixed', nilai: 3000000 },
+    'perjanjian': { type: 'fixed', nilai: 1500000 },
+    'kuasa': { type: 'fixed', nilai: 500000 },
+    'legalisasi': { type: 'fixed', nilai: 100000 }
+};
+
+document.getElementById('jenisLayanan').addEventListener('change', function() {
+    const nilaiTransaksiGroup = document.getElementById('nilaiTransaksiGroup');
+    if (this.value === 'ajb') {
+        nilaiTransaksiGroup.style.display = 'block';
+        document.getElementById('nilaiTransaksi').required = true;
+    } else {
+        nilaiTransaksiGroup.style.display = 'none';
+        document.getElementById('nilaiTransaksi').required = false;
+    }
+});
+
+document.getElementById('notarisForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const jenisLayanan = document.getElementById('jenisLayanan').value;
+    const nilaiTransaksi = parseFloat(document.getElementById('nilaiTransaksi').value) || 0;
+
+    if (!jenisLayanan) {
+        alert('Mohon pilih jenis layanan');
+        return;
+    }
+
+    const tarifData = biayaNotaris[jenisLayanan];
+    let biaya = 0;
+
+    if (tarifData.type === 'persentase') {
+        biaya = nilaiTransaksi * (tarifData.nilai / 100);
+        biaya = Math.max(biaya, tarifData.min);
+        document.getElementById('nilaiObjekRow').style.display = 'flex';
+        document.getElementById('displayNilai').textContent = formatRupiah(nilaiTransaksi);
+    } else {
+        biaya = tarifData.nilai;
+        document.getElementById('nilaiObjekRow').style.display = 'none';
+    }
+
+    document.getElementById('displayJenis').textContent = namaLayanan[jenisLayanan];
+    document.getElementById('totalBiaya').textContent = formatRupiah(biaya);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

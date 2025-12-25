@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator Pajak Motor - STNK Motor | LayananPublik.com</title>
+    <meta name="description" content="Hitung pajak tahunan motor atau sepeda motor Anda dengan mudah">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Kalkulator Pajak Motor</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🏍️</div>
+            <h1>Kalkulator Pajak Motor</h1>
+            <p>Hitung estimasi pajak tahunan sepeda motor Anda</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang Pajak Motor</h3>
+            <p>Pajak kendaraan bermotor (PKB) adalah pajak yang dikenakan atas kepemilikan kendaraan bermotor. Pajak ini harus dibayarkan setiap tahun dan merupakan kewajiban pemilik kendaraan.</p>
+            <p><strong>Komponen Pajak Motor:</strong></p>
+            <ul>
+                <li><strong>PKB (Pajak Kendaraan Bermotor):</strong> 1.5% - 2% dari NJKB per tahun (berbeda tiap daerah)</li>
+                <li><strong>SWDKLLJ:</strong> Rp 35.000 (standar untuk motor)</li>
+                <li><strong>Biaya Admin STNK:</strong> Sekitar Rp 100.000 - Rp 200.000</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Data Motor</h2>
+
+            <form id="pajakMotorForm">
+                <div class="form-group">
+                    <label for="njkb">NJKB - Nilai Jual Kendaraan Bermotor (Rp)</label>
+                    <input type="number" id="njkb" placeholder="Contoh: 15000000" required>
+                    <small style="color: #6b7280; font-size: 14px;">Lihat NJKB di STNK Anda atau estimasi harga motor</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="provinsi">Provinsi</label>
+                    <select id="provinsi" required>
+                        <option value="">Pilih Provinsi</option>
+                        <option value="1.5">DKI Jakarta (1.5%)</option>
+                        <option value="1.5">Banten (1.5%)</option>
+                        <option value="1.5">Jawa Barat (1.5%)</option>
+                        <option value="1.75">Jawa Tengah (1.75%)</option>
+                        <option value="1.5">DI Yogyakarta (1.5%)</option>
+                        <option value="1.5">Jawa Timur (1.5%)</option>
+                        <option value="1.5">Bali (1.5%)</option>
+                        <option value="1.5">Sumatera Utara (1.5%)</option>
+                        <option value="1.5">Sumatera Barat (1.5%)</option>
+                        <option value="1.5">Sumatera Selatan (1.5%)</option>
+                        <option value="1.5">Kalimantan Timur (1.5%)</option>
+                        <option value="1.5">Kalimantan Selatan (1.5%)</option>
+                        <option value="1.5">Sulawesi Selatan (1.5%)</option>
+                        <option value="1.5">Sulawesi Utara (1.5%)</option>
+                        <option value="1.5">Lainnya (1.5%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="bobotKoefisien">Bobot Koefisien (Usia Kendaraan)</label>
+                    <select id="bobotKoefisien" required>
+                        <option value="1.0">Tahun ke-1 (100%)</option>
+                        <option value="0.95">Tahun ke-2 (95%)</option>
+                        <option value="0.90">Tahun ke-3 (90%)</option>
+                        <option value="0.85">Tahun ke-4 (85%)</option>
+                        <option value="0.80">Tahun ke-5 (80%)</option>
+                        <option value="0.75">Tahun ke-6 (75%)</option>
+                        <option value="0.70">Tahun ke-7 (70%)</option>
+                        <option value="0.65">Tahun ke-8 (65%)</option>
+                        <option value="0.60">Tahun ke-9 (60%)</option>
+                        <option value="0.55">Tahun ke-10 atau lebih (55%)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="biayaAdmin">Biaya Admin STNK (Rp)</label>
+                    <input type="number" id="biayaAdmin" value="150000">
+                    <small style="color: #6b7280; font-size: 14px;">Biaya admin berbeda di setiap daerah (Rp 100.000 - Rp 200.000)</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">🧮 Hitung Pajak Motor</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Perhitungan</h2>
+                <div class="result-item">
+                    <span>NJKB:</span>
+                    <span id="displayNjkb">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Bobot Koefisien:</span>
+                    <span id="displayBobot">0%</span>
+                </div>
+                <div class="result-item">
+                    <span>Tarif PKB:</span>
+                    <span id="displayTarif">0%</span>
+                </div>
+                <div class="result-item">
+                    <span>PKB (Pajak Kendaraan Bermotor):</span>
+                    <span id="pkbAmount">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>SWDKLLJ:</span>
+                    <span id="swdkllj">Rp 35.000</span>
+                </div>
+                <div class="result-item">
+                    <span>Biaya Admin STNK:</span>
+                    <span id="displayAdmin">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Total Pajak Motor:</span>
+                    <strong id="totalPajak">Rp 0</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('pajakMotorForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const njkb = parseFloat(document.getElementById('njkb').value) || 0;
+    const tarifPkb = parseFloat(document.getElementById('provinsi').value) || 0;
+    const bobotKoefisien = parseFloat(document.getElementById('bobotKoefisien').value) || 1.0;
+    const biayaAdmin = parseFloat(document.getElementById('biayaAdmin').value) || 150000;
+
+    const njkbDenganBobot = njkb * bobotKoefisien;
+    const pkb = njkbDenganBobot * (tarifPkb / 100);
+    const swdkllj = 35000;
+    const totalPajak = pkb + swdkllj + biayaAdmin;
+
+    document.getElementById('displayNjkb').textContent = formatRupiah(njkb);
+    document.getElementById('displayBobot').textContent = (bobotKoefisien * 100) + '%';
+    document.getElementById('displayTarif').textContent = tarifPkb + '%';
+    document.getElementById('pkbAmount').textContent = formatRupiah(pkb);
+    document.getElementById('swdkllj').textContent = formatRupiah(swdkllj);
+    document.getElementById('displayAdmin').textContent = formatRupiah(biayaAdmin);
+    document.getElementById('totalPajak').textContent = formatRupiah(totalPajak);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator PBB - Pajak Bumi dan Bangunan | LayananPublik.com</title>
+    <meta name="description" content="Hitung estimasi Pajak Bumi dan Bangunan (PBB) properti Anda">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 768px) {
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Kalkulator PBB</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🏠</div>
+            <h1>Kalkulator PBB</h1>
+            <p>Hitung estimasi Pajak Bumi dan Bangunan (PBB) properti Anda</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang PBB</h3>
+            <p>PBB (Pajak Bumi dan Bangunan) adalah pajak yang dikenakan atas kepemilikan atau pemanfaatan tanah dan bangunan. PBB merupakan Pajak Pusat namun hampir seluruh realisasi penerimaan diserahkan kepada Pemerintah Daerah.</p>
+            <p><strong>Tarif PBB:</strong> 0,5% dari Nilai Jual Kena Pajak (NJKP)</p>
+            <p><strong>NJKP:</strong></p>
+            <ul>
+                <li>NJOP &lt; 1 Miliar: 20% dari NJOP</li>
+                <li>NJOP ≥ 1 Miliar: 40% dari NJOP</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Data Properti</h2>
+
+            <form id="pbbForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="luasTanah">Luas Tanah (m²)</label>
+                        <input type="number" id="luasTanah" placeholder="Contoh: 100" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="njopTanah">NJOP Tanah per m² (Rp)</label>
+                        <input type="number" id="njopTanah" placeholder="Contoh: 2000000" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="luasBangunan">Luas Bangunan (m²)</label>
+                        <input type="number" id="luasBangunan" placeholder="Contoh: 80" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="njopBangunan">NJOP Bangunan per m² (Rp)</label>
+                        <input type="number" id="njopBangunan" placeholder="Contoh: 1500000" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="njoptkp">NJOPTKP - Nilai Tidak Kena Pajak (Rp)</label>
+                    <input type="number" id="njoptkp" placeholder="Default: 10000000" value="10000000">
+                    <small style="color: #6b7280; font-size: 14px;">NJOPTKP berbeda-beda di setiap daerah, umumnya Rp 10.000.000</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">🧮 Hitung PBB</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Perhitungan</h2>
+                <div class="result-item">
+                    <span>NJOP Tanah:</span>
+                    <span id="totalNjopTanah">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>NJOP Bangunan:</span>
+                    <span id="totalNjopBangunan">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Total NJOP:</span>
+                    <span id="totalNjop">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>NJOPTKP:</span>
+                    <span id="displayNjoptkp">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>NJOP Kena Pajak:</span>
+                    <span id="njopKenaPajak">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>NJKP (<span id="persenNjkp">20</span>%):</span>
+                    <span id="njkp">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>PBB Terutang (0.5% x NJKP):</span>
+                    <strong id="pbbTerutang">Rp 0</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('pbbForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const luasTanah = parseFloat(document.getElementById('luasTanah').value) || 0;
+    const njopTanah = parseFloat(document.getElementById('njopTanah').value) || 0;
+    const luasBangunan = parseFloat(document.getElementById('luasBangunan').value) || 0;
+    const njopBangunan = parseFloat(document.getElementById('njopBangunan').value) || 0;
+    const njoptkp = parseFloat(document.getElementById('njoptkp').value) || 10000000;
+
+    const totalNjopTanah = luasTanah * njopTanah;
+    const totalNjopBangunan = luasBangunan * njopBangunan;
+    const totalNjop = totalNjopTanah + totalNjopBangunan;
+
+    const njopKenaPajak = Math.max(0, totalNjop - njoptkp);
+
+    const persenNjkp = totalNjop >= 1000000000 ? 40 : 20;
+    const njkp = njopKenaPajak * (persenNjkp / 100);
+
+    const pbbTerutang = njkp * 0.005;
+
+    document.getElementById('totalNjopTanah').textContent = formatRupiah(totalNjopTanah);
+    document.getElementById('totalNjopBangunan').textContent = formatRupiah(totalNjopBangunan);
+    document.getElementById('totalNjop').textContent = formatRupiah(totalNjop);
+    document.getElementById('displayNjoptkp').textContent = formatRupiah(njoptkp);
+    document.getElementById('njopKenaPajak').textContent = formatRupiah(njopKenaPajak);
+    document.getElementById('persenNjkp').textContent = persenNjkp;
+    document.getElementById('njkp').textContent = formatRupiah(njkp);
+    document.getElementById('pbbTerutang').textContent = formatRupiah(pbbTerutang);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

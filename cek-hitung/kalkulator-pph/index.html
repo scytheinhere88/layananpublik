@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator PPh 21 - Pajak Penghasilan | LayananPublik.com</title>
+    <meta name="description" content="Hitung pajak penghasilan (PPh 21) Anda dengan mudah dan akurat">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Kalkulator PPh 21</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🧮</div>
+            <h1>Kalkulator PPh 21</h1>
+            <p>Hitung estimasi pajak penghasilan (PPh 21) Anda dengan mudah dan akurat</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang PPh 21</h3>
+            <p>PPh 21 adalah Pajak Penghasilan yang dipotong atas penghasilan yang diterima atau diperoleh Wajib Pajak orang pribadi dalam negeri sehubungan dengan pekerjaan, jasa, dan kegiatan.</p>
+            <p><strong>Tarif PPh 21 Progresif:</strong></p>
+            <ul>
+                <li>0-60 juta: 5%</li>
+                <li>60-250 juta: 15%</li>
+                <li>250-500 juta: 25%</li>
+                <li>Di atas 500 juta: 30%</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Data Penghasilan</h2>
+
+            <form id="pph21Form">
+                <div class="form-group">
+                    <label for="gajiPokok">Gaji Pokok per Bulan (Rp)</label>
+                    <input type="number" id="gajiPokok" placeholder="Contoh: 10000000" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tunjangan">Tunjangan per Bulan (Rp)</label>
+                    <input type="number" id="tunjangan" placeholder="Contoh: 2000000" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="bonus">Bonus/THR Tahunan (Rp)</label>
+                    <input type="number" id="bonus" placeholder="Contoh: 15000000" value="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="statusKawin">Status Pernikahan</label>
+                    <select id="statusKawin" required>
+                        <option value="TK">TK - Tidak Kawin</option>
+                        <option value="K0">K/0 - Kawin tanpa tanggungan</option>
+                        <option value="K1">K/1 - Kawin 1 tanggungan</option>
+                        <option value="K2">K/2 - Kawin 2 tanggungan</option>
+                        <option value="K3">K/3 - Kawin 3 tanggungan</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="iuranPensiun">Iuran Pensiun per Bulan (Rp)</label>
+                    <input type="number" id="iuranPensiun" placeholder="Contoh: 200000" value="0">
+                </div>
+
+                <button type="submit" class="calculate-btn">🧮 Hitung PPh 21</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Perhitungan</h2>
+                <div class="result-item">
+                    <span>Penghasilan Bruto Tahunan:</span>
+                    <span id="bruttoTahunan">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Pengurangan (Biaya Jabatan + Iuran Pensiun):</span>
+                    <span id="pengurangan">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Penghasilan Neto Tahunan:</span>
+                    <span id="netoTahunan">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>PTKP (Penghasilan Tidak Kena Pajak):</span>
+                    <span id="ptkp">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Penghasilan Kena Pajak (PKP):</span>
+                    <span id="pkp">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>PPh 21 Tahunan:</span>
+                    <strong id="pph21Tahunan">Rp 0</strong>
+                </div>
+                <div class="result-item">
+                    <span>PPh 21 per Bulan:</span>
+                    <strong id="pph21Bulanan">Rp 0</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('pph21Form').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const gajiPokok = parseFloat(document.getElementById('gajiPokok').value) || 0;
+    const tunjangan = parseFloat(document.getElementById('tunjangan').value) || 0;
+    const bonus = parseFloat(document.getElementById('bonus').value) || 0;
+    const statusKawin = document.getElementById('statusKawin').value;
+    const iuranPensiun = parseFloat(document.getElementById('iuranPensiun').value) || 0;
+
+    const penghasilanBulanan = gajiPokok + tunjangan;
+    const penghasilanTahunan = (penghasilanBulanan * 12) + bonus;
+
+    const biayaJabatan = Math.min(penghasilanTahunan * 0.05, 6000000);
+    const totalIuranPensiun = iuranPensiun * 12;
+    const totalPengurangan = biayaJabatan + totalIuranPensiun;
+
+    const penghasilanNeto = penghasilanTahunan - totalPengurangan;
+
+    const ptkpRates = {
+        'TK': 54000000,
+        'K0': 58500000,
+        'K1': 63000000,
+        'K2': 67500000,
+        'K3': 72000000
+    };
+    const ptkp = ptkpRates[statusKawin] || 54000000;
+
+    const pkp = Math.max(0, penghasilanNeto - ptkp);
+
+    let pph21 = 0;
+    if (pkp > 500000000) {
+        pph21 = (60000000 * 0.05) + (190000000 * 0.15) + (250000000 * 0.25) + ((pkp - 500000000) * 0.30);
+    } else if (pkp > 250000000) {
+        pph21 = (60000000 * 0.05) + (190000000 * 0.15) + ((pkp - 250000000) * 0.25);
+    } else if (pkp > 60000000) {
+        pph21 = (60000000 * 0.05) + ((pkp - 60000000) * 0.15);
+    } else if (pkp > 0) {
+        pph21 = pkp * 0.05;
+    }
+
+    const pph21Bulanan = pph21 / 12;
+
+    document.getElementById('bruttoTahunan').textContent = formatRupiah(penghasilanTahunan);
+    document.getElementById('pengurangan').textContent = formatRupiah(totalPengurangan);
+    document.getElementById('netoTahunan').textContent = formatRupiah(penghasilanNeto);
+    document.getElementById('ptkp').textContent = formatRupiah(ptkp);
+    document.getElementById('pkp').textContent = formatRupiah(pkp);
+    document.getElementById('pph21Tahunan').textContent = formatRupiah(pph21);
+    document.getElementById('pph21Bulanan').textContent = formatRupiah(pph21Bulanan);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

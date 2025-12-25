@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek Masa Berlaku STNK - Surat Tanda Nomor Kendaraan | LayananPublik.com</title>
+    <meta name="description" content="Cek dan hitung masa berlaku STNK kendaraan Anda">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-container.warning {
+            background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+        }
+
+        .result-container.danger {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .status-badge {
+            font-size: 32px;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .detail-list {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-list h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .detail-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Cek Masa Berlaku STNK</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">📄</div>
+            <h1>Cek Masa Berlaku STNK</h1>
+            <p>Cek dan hitung sisa masa berlaku STNK kendaraan Anda</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang STNK</h3>
+            <p>STNK (Surat Tanda Nomor Kendaraan) adalah dokumen wajib yang harus dimiliki setiap pemilik kendaraan bermotor dan harus diperpanjang secara berkala.</p>
+            <p><strong>Ketentuan Perpanjangan:</strong></p>
+            <ul>
+                <li><strong>STNK Tahunan:</strong> Wajib diperpanjang setiap tahun</li>
+                <li><strong>STNK 5 Tahunan:</strong> Wajib ganti plat nomor dan STNK baru setiap 5 tahun</li>
+                <li>Perpanjangan dapat dilakukan maksimal 60 hari sebelum jatuh tempo</li>
+                <li>Denda keterlambatan: Rp 25.000 - Rp 100.000 per tahun</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Tanggal Jatuh Tempo STNK</h2>
+
+            <form id="stnkForm">
+                <div class="form-group">
+                    <label for="tanggalJatuhTempo">Tanggal Jatuh Tempo STNK</label>
+                    <input type="date" id="tanggalJatuhTempo" required>
+                    <small style="color: #6b7280; font-size: 14px;">Lihat tanggal di bagian bawah STNK Anda</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">✅ Cek Status STNK</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <div class="status-badge" id="statusIcon"></div>
+                <h2 style="margin-top: 0; text-align: center;" id="statusText">Status STNK</h2>
+
+                <div class="result-item">
+                    <span>Tanggal Jatuh Tempo:</span>
+                    <span id="displayTanggal">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Status:</span>
+                    <span id="statusSTNK">-</span>
+                </div>
+                <div class="result-item">
+                    <span id="labelSisa">Sisa Hari:</span>
+                    <strong id="sisaHari">-</strong>
+                </div>
+
+                <div class="detail-list" id="reminderBox">
+                    <h4 id="reminderTitle">Reminder</h4>
+                    <ul id="reminderList"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('stnkForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const tanggalInput = document.getElementById('tanggalJatuhTempo').value;
+    if (!tanggalInput) return;
+
+    const tanggalJatuhTempo = new Date(tanggalInput);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0);
+    tanggalJatuhTempo.setHours(0, 0, 0, 0);
+
+    const diffTime = tanggalJatuhTempo - today;
+    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+    const resultContainer = document.getElementById('resultContainer');
+    const reminderList = document.getElementById('reminderList');
+
+    resultContainer.classList.remove('warning', 'danger');
+    reminderList.innerHTML = '';
+
+    const formatTanggal = tanggalJatuhTempo.toLocaleDateString('id-ID', {
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+    });
+
+    document.getElementById('displayTanggal').textContent = formatTanggal;
+
+    let statusIcon = '';
+    let statusText = '';
+    let statusSTNK = '';
+    let reminders = [];
+
+    if (diffDays < 0) {
+        const hariTerlambat = Math.abs(diffDays);
+        resultContainer.classList.add('danger');
+        statusIcon = '❌';
+        statusText = 'STNK SUDAH MATI!';
+        statusSTNK = 'Sudah Lewat Jatuh Tempo';
+        document.getElementById('labelSisa').textContent = 'Terlambat:';
+        document.getElementById('sisaHari').textContent = `${hariTerlambat} hari`;
+        document.getElementById('reminderTitle').textContent = '⚠️ SEGERA PERPANJANG!';
+
+        reminders = [
+            'STNK Anda sudah mati dan harus segera diperpanjang',
+            `Denda keterlambatan: Estimasi Rp ${(Math.ceil(hariTerlambat/365) * 25000).toLocaleString('id-ID')}`,
+            'Kunjungi Samsat terdekat dengan membawa KTP, STNK, BPKB',
+            'Jangan menunda lagi karena denda akan terus bertambah',
+            'Menggunakan kendaraan dengan STNK mati dapat dikenakan tilang'
+        ];
+    } else if (diffDays === 0) {
+        resultContainer.classList.add('danger');
+        statusIcon = '⚠️';
+        statusText = 'STNK Jatuh Tempo HARI INI!';
+        statusSTNK = 'Jatuh Tempo Hari Ini';
+        document.getElementById('labelSisa').textContent = 'Status:';
+        document.getElementById('sisaHari').textContent = 'Jatuh Tempo Hari Ini';
+        document.getElementById('reminderTitle').textContent = '🚨 PERPANJANG HARI INI!';
+
+        reminders = [
+            'STNK Anda jatuh tempo hari ini',
+            'Segera kunjungi Samsat terdekat',
+            'Siapkan KTP, STNK, BPKB, dan biaya perpanjangan',
+            'Mulai besok akan dikenakan denda keterlambatan'
+        ];
+    } else if (diffDays <= 7) {
+        resultContainer.classList.add('warning');
+        statusIcon = '⚠️';
+        statusText = 'STNK Segera Berakhir!';
+        statusSTNK = 'Masa berlaku tinggal ' + diffDays + ' hari lagi';
+        document.getElementById('labelSisa').textContent = 'Sisa Waktu:';
+        document.getElementById('sisaHari').textContent = `${diffDays} hari lagi`;
+        document.getElementById('reminderTitle').textContent = '⏰ Segera Perpanjang!';
+
+        reminders = [
+            `STNK Anda akan berakhir dalam ${diffDays} hari`,
+            'Segera atur waktu untuk ke Samsat',
+            'Perpanjangan dapat dilakukan mulai sekarang',
+            'Siapkan dokumen: KTP, STNK, BPKB',
+            'Pastikan tidak ada tilang yang belum dibayar'
+        ];
+    } else if (diffDays <= 30) {
+        resultContainer.classList.add('warning');
+        statusIcon = '⏰';
+        statusText = 'Perlu Perhatian';
+        statusSTNK = 'Masa berlaku tinggal ' + diffDays + ' hari lagi';
+        document.getElementById('labelSisa').textContent = 'Sisa Waktu:';
+        document.getElementById('sisaHari').textContent = `${diffDays} hari lagi`;
+        document.getElementById('reminderTitle').textContent = '📅 Jangan Lupa Perpanjang';
+
+        reminders = [
+            `STNK Anda akan berakhir dalam ${diffDays} hari`,
+            'Mulai siapkan dokumen perpanjangan',
+            'Cek apakah ada tilang yang belum dibayar',
+            'Perpanjangan bisa dilakukan mulai sekarang',
+            'Pastikan pajak kendaraan tidak menunggak'
+        ];
+    } else {
+        statusIcon = '✅';
+        statusText = 'STNK Masih Berlaku';
+        statusSTNK = 'Aktif';
+        document.getElementById('labelSisa').textContent = 'Sisa Masa Berlaku:';
+        document.getElementById('sisaHari').textContent = `${diffDays} hari lagi`;
+        document.getElementById('reminderTitle').textContent = '✅ STNK Anda Masih Berlaku';
+
+        reminders = [
+            `STNK Anda masih berlaku selama ${diffDays} hari ke depan`,
+            'Perpanjangan dapat dilakukan maksimal 60 hari sebelum jatuh tempo',
+            'Catat tanggal jatuh tempo di kalender Anda',
+            'Siapkan dana untuk perpanjangan STNK',
+            'Pastikan alamat di STNK sesuai dengan KTP'
+        ];
+    }
+
+    document.getElementById('statusIcon').textContent = statusIcon;
+    document.getElementById('statusText').textContent = statusText;
+    document.getElementById('statusSTNK').textContent = statusSTNK;
+
+    reminders.forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        reminderList.appendChild(li);
+    });
+
+    resultContainer.classList.add('show');
+    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+
+</body>
+</html>

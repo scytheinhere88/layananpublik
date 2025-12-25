@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalkulator PPN - Pajak Pertambahan Nilai | LayananPublik.com</title>
+    <meta name="description" content="Hitung Pajak Pertambahan Nilai (PPN) untuk transaksi barang dan jasa">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .toggle-buttons {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .toggle-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            background: white;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+        }
+
+        .toggle-btn.active {
+            background: #0B3C5D;
+            color: white;
+            border-color: #0B3C5D;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Kalkulator PPN</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🧾</div>
+            <h1>Kalkulator PPN</h1>
+            <p>Hitung Pajak Pertambahan Nilai untuk transaksi barang dan jasa</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang PPN</h3>
+            <p>PPN (Pajak Pertambahan Nilai) adalah pajak yang dikenakan atas konsumsi barang dan jasa di dalam daerah pabean. Tarif PPN efektif mulai 1 April 2022 adalah 11% dan akan menjadi 12% mulai 1 Januari 2025.</p>
+            <p><strong>Kalkulator ini dapat digunakan untuk:</strong></p>
+            <ul>
+                <li>Menghitung PPN dari harga dasar (belum termasuk PPN)</li>
+                <li>Menghitung harga dasar dari harga yang sudah termasuk PPN</li>
+                <li>Mengetahui breakdown harga DPP, PPN, dan total</li>
+            </ul>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Kalkulator PPN</h2>
+
+            <div class="toggle-buttons">
+                <button class="toggle-btn active" id="btnExclude" onclick="toggleMode('exclude')">Harga Belum Termasuk PPN</button>
+                <button class="toggle-btn" id="btnInclude" onclick="toggleMode('include')">Harga Sudah Termasuk PPN</button>
+            </div>
+
+            <form id="ppnForm">
+                <div class="form-group">
+                    <label for="tarifPpn">Tarif PPN</label>
+                    <select id="tarifPpn" required>
+                        <option value="11">11% (Tarif saat ini)</option>
+                        <option value="12">12% (Mulai 1 Januari 2025)</option>
+                        <option value="10">10% (Tarif lama)</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="harga" id="labelHarga">Harga Belum Termasuk PPN (Rp)</label>
+                    <input type="number" id="harga" placeholder="Contoh: 1000000" required>
+                </div>
+
+                <button type="submit" class="calculate-btn">🧮 Hitung PPN</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Perhitungan</h2>
+                <div class="result-item">
+                    <span>DPP (Dasar Pengenaan Pajak):</span>
+                    <span id="dpp">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>PPN (<span id="displayTarif">11</span>%):</span>
+                    <span id="ppnAmount">Rp 0</span>
+                </div>
+                <div class="result-item">
+                    <span>Total Harga (DPP + PPN):</span>
+                    <strong id="totalHarga">Rp 0</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+let currentMode = 'exclude';
+
+function toggleMode(mode) {
+    currentMode = mode;
+    const btnExclude = document.getElementById('btnExclude');
+    const btnInclude = document.getElementById('btnInclude');
+    const labelHarga = document.getElementById('labelHarga');
+
+    if (mode === 'exclude') {
+        btnExclude.classList.add('active');
+        btnInclude.classList.remove('active');
+        labelHarga.textContent = 'Harga Belum Termasuk PPN (Rp)';
+    } else {
+        btnInclude.classList.add('active');
+        btnExclude.classList.remove('active');
+        labelHarga.textContent = 'Harga Sudah Termasuk PPN (Rp)';
+    }
+
+    document.getElementById('harga').value = '';
+    document.getElementById('resultContainer').classList.remove('show');
+}
+
+document.getElementById('ppnForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const harga = parseFloat(document.getElementById('harga').value) || 0;
+    const tarifPpn = parseFloat(document.getElementById('tarifPpn').value) || 11;
+
+    let dppValue, ppnValue, totalValue;
+
+    if (currentMode === 'exclude') {
+        dppValue = harga;
+        ppnValue = dppValue * (tarifPpn / 100);
+        totalValue = dppValue + ppnValue;
+    } else {
+        totalValue = harga;
+        dppValue = totalValue / (1 + tarifPpn / 100);
+        ppnValue = totalValue - dppValue;
+    }
+
+    document.getElementById('displayTarif').textContent = tarifPpn;
+    document.getElementById('dpp').textContent = formatRupiah(dppValue);
+    document.getElementById('ppnAmount').textContent = formatRupiah(ppnValue);
+    document.getElementById('totalHarga').textContent = formatRupiah(totalValue);
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+function formatRupiah(angka) {
+    return 'Rp ' + Math.round(angka).toLocaleString('id-ID');
+}
+</script>
+
+</body>
+</html>

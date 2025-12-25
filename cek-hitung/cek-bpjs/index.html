@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cek & Validasi BPJS Kesehatan | LayananPublik.com</title>
+    <meta name="description" content="Validasi format nomor BPJS Kesehatan dan cek informasi dasar">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-container.error {
+            background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+            align-items: center;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .status-badge {
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            background: rgba(255,255,255,0.3);
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Cek BPJS</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">🏥</div>
+            <h1>Cek & Validasi BPJS Kesehatan</h1>
+            <p>Validasi format nomor kartu BPJS Kesehatan Anda</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang BPJS Kesehatan</h3>
+            <p>BPJS Kesehatan adalah program jaminan kesehatan nasional yang dikelola oleh Badan Penyelenggara Jaminan Sosial Kesehatan.</p>
+            <p><strong>Format Nomor BPJS Kesehatan terdiri dari 13 digit:</strong></p>
+            <ul>
+                <li>Nomor kartu BPJS Kesehatan berupa 13 digit angka</li>
+                <li>Format: 0001234567890</li>
+                <li>Setiap peserta memiliki nomor unik</li>
+            </ul>
+            <p><strong>Untuk informasi detail, kunjungi:</strong> <a href="https://bpjs-kesehatan.go.id" target="_blank" style="color: #0B3C5D;">bpjs-kesehatan.go.id</a></p>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Input Nomor BPJS</h2>
+
+            <form id="bpjsForm">
+                <div class="form-group">
+                    <label for="bpjsInput">Nomor Kartu BPJS Kesehatan (13 digit)</label>
+                    <input type="text" id="bpjsInput" placeholder="Contoh: 0001234567890" maxlength="13" required>
+                    <small style="color: #6b7280; font-size: 14px;">Masukkan 13 digit nomor BPJS Kesehatan</small>
+                </div>
+
+                <button type="submit" class="calculate-btn">✅ Cek Nomor BPJS</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Hasil Validasi</h2>
+                <div class="result-item">
+                    <span>Status:</span>
+                    <span class="status-badge" id="status">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Nomor BPJS:</span>
+                    <span id="bpjsFormatted">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Format:</span>
+                    <span id="formatStatus">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Catatan:</span>
+                    <span id="catatan" style="font-size: 14px; text-align: right;">-</span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+document.getElementById('bpjsForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    let bpjs = document.getElementById('bpjsInput').value.trim();
+    bpjs = bpjs.replace(/[^0-9]/g, '');
+
+    const resultContainer = document.getElementById('resultContainer');
+
+    if (bpjs.length !== 13) {
+        resultContainer.classList.add('show', 'error');
+        resultContainer.classList.remove('show');
+        setTimeout(() => resultContainer.classList.add('show'), 10);
+
+        document.getElementById('status').textContent = '❌ Tidak Valid';
+        document.getElementById('bpjsFormatted').textContent = bpjs || 'Format salah';
+        document.getElementById('formatStatus').textContent = 'Nomor BPJS harus 13 digit';
+        document.getElementById('catatan').textContent = 'Periksa kembali nomor BPJS Anda';
+
+        resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        return;
+    }
+
+    resultContainer.classList.remove('error');
+    resultContainer.classList.add('show');
+
+    document.getElementById('status').textContent = '✅ Format Valid';
+    document.getElementById('bpjsFormatted').textContent = bpjs;
+    document.getElementById('formatStatus').textContent = 'Format nomor valid (13 digit)';
+    document.getElementById('catatan').textContent = 'Untuk cek detail status kepesertaan, kunjungi Mobile JKN atau website BPJS Kesehatan';
+
+    resultContainer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+
+document.getElementById('bpjsInput').addEventListener('input', function() {
+    this.value = this.value.replace(/[^0-9]/g, '');
+});
+</script>
+
+</body>
+</html>

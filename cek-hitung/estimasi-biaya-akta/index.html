@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estimasi Biaya Akta Kelahiran, Kematian, Nikah | LayananPublik.com</title>
+    <meta name="description" content="Hitung estimasi biaya pengurusan akta kelahiran, kematian, dan perkawinan">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/style.css">
+    <style>
+        .calculator-container {
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+
+        .form-group {
+            margin-bottom: 24px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #164863;
+        }
+
+        .form-group select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+        }
+
+        .form-group select:focus {
+            outline: none;
+            border-color: #0B3C5D;
+        }
+
+        .calculate-btn {
+            background: linear-gradient(135deg, #0B3C5D 0%, #164863 100%);
+            color: white;
+            padding: 16px 32px;
+            border: none;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            width: 100%;
+            transition: transform 0.2s;
+        }
+
+        .calculate-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .result-container {
+            background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+            color: white;
+            padding: 32px;
+            border-radius: 12px;
+            margin-top: 32px;
+            display: none;
+        }
+
+        .result-container.show {
+            display: block;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+            font-size: 24px;
+            font-weight: 700;
+            margin-top: 12px;
+        }
+
+        .info-box {
+            background: #f0f9ff;
+            border-left: 4px solid #0B3C5D;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 32px;
+        }
+
+        .info-box h3 {
+            margin-top: 0;
+            color: #0B3C5D;
+        }
+
+        .detail-list {
+            background: rgba(255,255,255,0.2);
+            border-radius: 8px;
+            padding: 20px;
+            margin-top: 20px;
+        }
+
+        .detail-list h4 {
+            margin-top: 0;
+            margin-bottom: 12px;
+        }
+
+        .detail-list ul {
+            margin: 0;
+            padding-left: 20px;
+        }
+
+        .detail-list li {
+            margin-bottom: 8px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div class="top-bar-left">
+            <span>🇮🇩 Portal Informasi Layanan Publik Indonesia</span>
+        </div>
+        <div class="top-bar-right">
+            <span>Portal Independen - Bukan Situs Resmi Pemerintah</span>
+        </div>
+    </div>
+</div>
+
+<header class="site-header" role="banner">
+    <div class="container">
+        <div class="header-inner">
+            <div class="site-branding">
+                <a href="/" class="logo">
+                    <div class="logo-icon">LP</div>
+                    <div>
+                        <div class="site-name">LayananPublik.com</div>
+                        <div class="site-tagline">Portal Layanan Publik</div>
+                    </div>
+                </a>
+            </div>
+
+            <button class="mobile-menu-toggle" onclick="toggleMenu()">☰</button>
+
+            <nav class="main-navigation" role="navigation" aria-label="Main Navigation" id="mainNav">
+                <ul class="nav-menu">
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/" class="nav-active">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav" aria-label="Breadcrumb">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <a href="/cek-hitung/">Cek & Hitung</a>
+            <span>›</span>
+            <span>Estimasi Biaya Akta</span>
+        </nav>
+    </div>
+</div>
+
+<section class="page-header">
+    <div class="container">
+        <div class="page-header-content">
+            <div class="page-icon">📋</div>
+            <h1>Estimasi Biaya Pengurusan Akta</h1>
+            <p>Hitung estimasi biaya pengurusan akta kelahiran, kematian, dan perkawinan</p>
+        </div>
+    </div>
+</section>
+
+<section style="padding: 60px 0; background: #f8fafc;">
+    <div class="container">
+
+        <div class="info-box">
+            <h3>Tentang Pengurusan Akta</h3>
+            <p>Pengurusan akta catatan sipil di Indonesia dilakukan melalui Dinas Kependudukan dan Pencatatan Sipil (Dukcapil) setempat.</p>
+            <p><strong>Jenis Akta yang Tersedia:</strong></p>
+            <ul>
+                <li><strong>Akta Kelahiran:</strong> Dokumen pencatatan kelahiran seseorang</li>
+                <li><strong>Akta Kematian:</strong> Dokumen pencatatan kematian seseorang</li>
+                <li><strong>Akta Perkawinan:</strong> Dokumen pencatatan perkawinan yang sah</li>
+                <li><strong>Akta Perceraian:</strong> Dokumen pencatatan perceraian</li>
+            </ul>
+            <p><strong>Biaya Resmi:</strong> Berdasarkan UU Administrasi Kependudukan, pengurusan akta di Dukcapil <strong>GRATIS!</strong></p>
+        </div>
+
+        <div class="calculator-container">
+            <h2 style="margin-top: 0; color: #0B3C5D;">Pilih Jenis Akta</h2>
+
+            <form id="aktaForm">
+                <div class="form-group">
+                    <label for="jenisAkta">Jenis Akta</label>
+                    <select id="jenisAkta" required>
+                        <option value="">-- Pilih Jenis Akta --</option>
+                        <option value="kelahiran">Akta Kelahiran</option>
+                        <option value="kematian">Akta Kematian</option>
+                        <option value="perkawinan">Akta Perkawinan</option>
+                        <option value="perceraian">Akta Perceraian</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="jenisLayanan">Status Pengurusan</label>
+                    <select id="jenisLayanan" required>
+                        <option value="">-- Pilih Status --</option>
+                        <option value="tepat-waktu">Tepat Waktu (Sesuai Batas Waktu)</option>
+                        <option value="terlambat">Terlambat/Legalisir Terlambat</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="calculate-btn">💰 Lihat Biaya</button>
+            </form>
+
+            <div id="resultContainer" class="result-container">
+                <h2 style="margin-top: 0;">Informasi Biaya</h2>
+                <div class="result-item">
+                    <span>Jenis Akta:</span>
+                    <span id="displayJenisAkta">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Status Pengurusan:</span>
+                    <span id="displayStatus">-</span>
+                </div>
+                <div class="result-item">
+                    <span>Biaya Resmi Dukcapil:</span>
+                    <strong style="font-size: 24px;">GRATIS (Rp 0)</strong>
+                </div>
+
+                <div class="detail-list">
+                    <h4>✅ Informasi Penting:</h4>
+                    <ul id="infoList">
+                        <li>Pengurusan akta di Dukcapil adalah GRATIS</li>
+                        <li>Tidak ada biaya administrasi resmi yang dikenakan</li>
+                        <li>Hati-hati dengan pungutan liar atau calo</li>
+                        <li>Proses dapat dilakukan secara online melalui dukcapil.kemendagri.go.id</li>
+                    </ul>
+                </div>
+
+                <div class="detail-list" id="syaratBox">
+                    <h4>📋 Persyaratan Umum:</h4>
+                    <ul id="syaratList"></ul>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<footer class="site-footer" role="contentinfo">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column">
+                <h3>Navigasi Utama</h3>
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Kategori Layanan</h3>
+                <ul>
+                    <li><a href="/layanan/identitas/">Identitas</a></li>
+                    <li><a href="/layanan/kesehatan/">Kesehatan</a></li>
+                    <li><a href="/layanan/pajak/">Pajak</a></li>
+                    <li><a href="/layanan/kendaraan/">Kendaraan</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Informasi</h3>
+                <ul>
+                    <li><a href="/tentang/">Tentang Kami</a></li>
+                    <li><a href="/tentang/disclaimer/">Disclaimer</a></li>
+                    <li><a href="/tentang/privasi/">Kebijakan Privasi</a></li>
+                </ul>
+            </div>
+            <div class="footer-column">
+                <h3>Sumber Daya</h3>
+                <ul>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+            <p class="footer-note">Website ini adalah sumber informasi independen dan bukan bagian dari pemerintah Indonesia.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="/assets/js/main.js"></script>
+<script>
+const namaAkta = {
+    'kelahiran': 'Akta Kelahiran',
+    'kematian': 'Akta Kematian',
+    'perkawinan': 'Akta Perkawinan',
+    'perceraian': 'Akta Perceraian'
+};
+
+const namaStatus = {
+    'tepat-waktu': 'Tepat Waktu',
+    'terlambat': 'Terlambat/Legalisir Terlambat'
+};
+
+const persyaratan = {
+    'kelahiran': {
+        'tepat-waktu': [
+            'Surat Kelahiran dari Rumah Sakit/Bidan',
+            'KTP kedua orang tua (asli dan fotokopi)',
+            'Kartu Keluarga (asli dan fotokopi)',
+            'Buku Nikah orang tua (asli dan fotokopi)',
+            'Formulir permohonan akta kelahiran',
+            'Saksi 2 orang (jika diperlukan)',
+            'Batas waktu: 60 hari sejak kelahiran'
+        ],
+        'terlambat': [
+            'Semua dokumen di atas',
+            'Surat Keterangan Kelahiran dari RT/RW',
+            'Surat pernyataan belum memiliki akta kelahiran',
+            'Penetapan pengadilan (jika lebih dari 1 tahun)'
+        ]
+    },
+    'kematian': {
+        'tepat-waktu': [
+            'Surat Kematian dari Rumah Sakit/Dokter/RT/RW',
+            'KTP almarhum (asli dan fotokopi)',
+            'Kartu Keluarga (asli dan fotokopi)',
+            'Fotokopi KTP pelapor',
+            'Formulir permohonan akta kematian',
+            'Batas waktu: 30 hari sejak kematian'
+        ],
+        'terlambat': [
+            'Semua dokumen di atas',
+            'Surat keterangan dari RT/RW',
+            'Surat pernyataan ahli waris'
+        ]
+    },
+    'perkawinan': {
+        'tepat-waktu': [
+            'Kutipan Akta Nikah dari KUA (untuk Muslim)',
+            'Surat Nikah dari Gereja (untuk Non-Muslim)',
+            'KTP kedua mempelai (asli dan fotokopi)',
+            'Kartu Keluarga (asli dan fotokopi)',
+            'Pas foto suami istri ukuran 4x6 (4 lembar)',
+            'Formulir permohonan',
+            'Batas waktu: Segera setelah menikah'
+        ],
+        'terlambat': [
+            'Semua dokumen di atas',
+            'Surat pernyataan belum memiliki akta perkawinan'
+        ]
+    },
+    'perceraian': {
+        'tepat-waktu': [
+            'Salinan Putusan Pengadilan yang telah berkekuatan hukum tetap',
+            'KTP kedua belah pihak (asli dan fotokopi)',
+            'Kartu Keluarga (asli dan fotokopi)',
+            'Akta Perkawinan asli',
+            'Formulir permohonan',
+            'Batas waktu: 30 hari setelah putusan berkekuatan hukum tetap'
+        ],
+        'terlambat': [
+            'Semua dokumen di atas',
+            'Surat keterangan dari pengadilan'
+        ]
+    }
+};
+
+document.getElementById('aktaForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const jenisAkta = document.getElementById('jenisAkta').value;
+    const jenisLayanan = document.getElementById('jenisLayanan').value;
+
+    if (!jenisAkta || !jenisLayanan) {
+        alert('Mohon lengkapi semua pilihan');
+        return;
+    }
+
+    document.getElementById('displayJenisAkta').textContent = namaAkta[jenisAkta];
+    document.getElementById('displayStatus').textContent = namaStatus[jenisLayanan];
+
+    const syaratList = document.getElementById('syaratList');
+    syaratList.innerHTML = '';
+    persyaratan[jenisAkta][jenisLayanan].forEach(item => {
+        const li = document.createElement('li');
+        li.textContent = item;
+        syaratList.appendChild(li);
+    });
+
+    document.getElementById('resultContainer').classList.add('show');
+    document.getElementById('resultContainer').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+});
+</script>
+
+</body>
+</html>
