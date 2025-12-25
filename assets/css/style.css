@@ -1596,6 +1596,38 @@ body {
     font-size: 16px;
 }
 
+/* Footer Responsive */
+@media (max-width: 992px) {
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .footer-about {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+    .footer-about {
+        grid-column: span 1;
+    }
+    .footer-top-inner,
+    .footer-bottom-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+    .footer-stats {
+        justify-content: center;
+    }
+    .footer-legal {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+}
+
 /* CONTAINER */
 .container {
     max-width: 1200px;
