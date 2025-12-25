@@ -1,0 +1,11 @@
+# Robots.txt for layananpublik.com
+# Portal Informasi Layanan Publik Indonesia
+
+User-agent: *
+Allow: /
+
+# Sitemap
+Sitemap: https://layananpublik.com/sitemap.xml
+
+# Crawl-delay (optional, untuk mengurangi beban server)
+Crawl-delay: 1
