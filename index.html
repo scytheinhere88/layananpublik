@@ -15,27 +15,52 @@
     <meta name="twitter:description" content="Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota">
     <meta name="robots" content="index, follow">
     <meta name="googlebot" content="index, follow">
+    <!-- Organization Schema -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "Organization",
+        "@id": "https://layananpublik.com/#organization",
         "name": "Portal Layanan Publik Indonesia",
-        "alternateName": "LayananPublik.com",
+        "alternateName": ["LayananPublik.com", "Layanan Publik", "Portal Layanan Publik"],
         "url": "https://layananpublik.com",
-        "logo": "https://layananpublik.com/assets/images/logo.png",
-        "description": "Portal informasi layanan publik Indonesia yang menyediakan panduan lengkap dan terpercaya untuk berbagai layanan pemerintah",
+        "logo": {
+            "@type": "ImageObject",
+            "url": "https://layananpublik.com/assets/images/logo.png",
+            "width": 512,
+            "height": 512
+        },
+        "description": "Portal informasi layanan publik Indonesia yang menyediakan panduan lengkap dan terpercaya untuk berbagai layanan pemerintah di seluruh provinsi dan kota",
         "foundingDate": "2024",
+        "areaServed": {
+            "@type": "Country",
+            "name": "Indonesia"
+        },
+        "serviceType": "Informasi Layanan Publik",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": "info@layananpublik.com",
+            "availableLanguage": ["Indonesian", "id"]
+        },
         "sameAs": []
     }
     </script>
+
+    <!-- WebSite Schema with SearchAction -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebSite",
+        "@id": "https://layananpublik.com/#website",
         "name": "Portal Layanan Publik Indonesia",
         "alternateName": "LayananPublik.com",
         "url": "https://layananpublik.com",
-        "description": "Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota",
+        "description": "Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di 38 provinsi dan 514 kota/kabupaten",
+        "publisher": {
+            "@id": "https://layananpublik.com/#organization"
+        },
+        "inLanguage": "id-ID",
         "potentialAction": {
             "@type": "SearchAction",
             "target": {
@@ -46,29 +71,94 @@
         }
     }
     </script>
+
+    <!-- BreadcrumbList -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "BreadcrumbList",
-        "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://layananpublik.com/"}]
+        "itemListElement": [
+            {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Beranda",
+                "item": "https://layananpublik.com/"
+            }
+        ]
     }
     </script>
+
+    <!-- WebPage Schema -->
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
         "@type": "WebPage",
+        "@id": "https://layananpublik.com/#webpage",
         "name": "Portal Layanan Publik Indonesia - Panduan Lengkap Layanan Pemerintah 2024",
-        "description": "Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota",
+        "description": "Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota. Informasi KTP, BPJS, SAMSAT, NPWP, dan 70+ layanan lainnya.",
         "url": "https://layananpublik.com/",
         "isPartOf": {
-            "@type": "WebSite",
-            "name": "Portal Layanan Publik Indonesia",
-            "url": "https://layananpublik.com"
+            "@id": "https://layananpublik.com/#website"
+        },
+        "about": {
+            "@id": "https://layananpublik.com/#organization"
+        },
+        "primaryImageOfPage": {
+            "@type": "ImageObject",
+            "url": "https://layananpublik.com/assets/images/og-image.png"
         },
         "inLanguage": "id-ID",
-        "dateModified": "2024-12-01"
+        "datePublished": "2024-01-01",
+        "dateModified": "2025-12-25"
     }
     </script>
+
+    <!-- ItemList - Main Services -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        "name": "Kategori Layanan Publik Indonesia",
+        "description": "Daftar kategori layanan publik yang tersedia di Indonesia",
+        "numberOfItems": 13,
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Layanan Identitas & Kependudukan", "url": "https://layananpublik.com/layanan/identitas/"},
+            {"@type": "ListItem", "position": 2, "name": "Layanan Kesehatan", "url": "https://layananpublik.com/layanan/kesehatan/"},
+            {"@type": "ListItem", "position": 3, "name": "Layanan Pajak", "url": "https://layananpublik.com/layanan/pajak/"},
+            {"@type": "ListItem", "position": 4, "name": "Layanan Kendaraan", "url": "https://layananpublik.com/layanan/kendaraan/"},
+            {"@type": "ListItem", "position": 5, "name": "Layanan Pendidikan", "url": "https://layananpublik.com/layanan/pendidikan/"},
+            {"@type": "ListItem", "position": 6, "name": "Layanan Imigrasi", "url": "https://layananpublik.com/layanan/imigrasi/"},
+            {"@type": "ListItem", "position": 7, "name": "Layanan Ketenagakerjaan", "url": "https://layananpublik.com/layanan/ketenagakerjaan/"},
+            {"@type": "ListItem", "position": 8, "name": "Layanan Perizinan", "url": "https://layananpublik.com/layanan/perizinan/"},
+            {"@type": "ListItem", "position": 9, "name": "Layanan Sosial", "url": "https://layananpublik.com/layanan/sosial/"},
+            {"@type": "ListItem", "position": 10, "name": "Layanan Pertanahan", "url": "https://layananpublik.com/layanan/pertanahan/"},
+            {"@type": "ListItem", "position": 11, "name": "Layanan Hukum", "url": "https://layananpublik.com/layanan/hukum/"},
+            {"@type": "ListItem", "position": 12, "name": "Layanan Pernikahan", "url": "https://layananpublik.com/layanan/pernikahan/"},
+            {"@type": "ListItem", "position": 13, "name": "Format Dokumen", "url": "https://layananpublik.com/format-dokumen/"}
+        ]
+    }
+    </script>
+
+    <!-- SiteNavigationElement -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SiteNavigationElement",
+        "name": "Menu Utama",
+        "hasPart": [
+            {"@type": "WebPage", "name": "Beranda", "url": "https://layananpublik.com/"},
+            {"@type": "WebPage", "name": "Provinsi", "url": "https://layananpublik.com/provinsi/"},
+            {"@type": "WebPage", "name": "Kota", "url": "https://layananpublik.com/kota/"},
+            {"@type": "WebPage", "name": "Layanan", "url": "https://layananpublik.com/layanan/"},
+            {"@type": "WebPage", "name": "Format Dokumen", "url": "https://layananpublik.com/format-dokumen/"},
+            {"@type": "WebPage", "name": "Cek & Hitung", "url": "https://layananpublik.com/cek-hitung/"},
+            {"@type": "WebPage", "name": "Tentang", "url": "https://layananpublik.com/tentang/"}
+        ]
+    }
+    </script>
+    
+    
+    
     <title>Portal Layanan Publik Indonesia - Panduan Lengkap Layanan Pemerintah 2024</title>
     <meta name="description" content="Portal informasi layanan publik Indonesia - panduan lengkap layanan pemerintah di seluruh provinsi dan kota">
     <meta name="keywords" content="layanan publik, indonesia, ktp, bpjs, samsat, npwp, pemerintah">
