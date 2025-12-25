@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="canonical" href="https://layananpublik.com/pencarian/">
+    <meta property="og:title" content="Pencarian - Portal Layanan Publik Indonesia">
+    <meta property="og:description" content="Cari layanan publik, provinsi, atau kota di seluruh Indonesia">
+    <meta property="og:url" content="https://layananpublik.com/pencarian/">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Portal Layanan Publik Indonesia">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary">
+    <meta name="robots" content="index, follow">
+    
+    <!-- BreadcrumbList -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Beranda", "item": "https://layananpublik.com/"},
+            {"@type": "ListItem", "position": 2, "name": "Pencarian"}
+        ]
+    }
+    </script>
+    
+    <title>Pencarian - Portal Layanan Publik Indonesia</title>
+    <meta name="description" content="Cari layanan publik, provinsi, atau kota di seluruh Indonesia">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --primary-blue: #0B3C5D;
+            --secondary-blue: #164863;
+            --white: #FFFFFF;
+            --light-gray: #F2F4F6;
+            --text-primary: #1A1A1A;
+            --text-secondary: #4A4A4A;
+            --border-color: #D1D5DB;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --success-green: #10B981;
+        }
+        body { font-family: 'Inter', sans-serif; font-size: 16px; line-height: 1.6; color: var(--text-primary); background: var(--light-gray); min-height: 100vh; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .top-bar { background: var(--primary-blue); color: var(--white); padding: 8px 0; font-size: 13px; }
+        .top-bar .container { display: flex; justify-content: space-between; align-items: center; }
+        .site-header { background: var(--white); border-bottom: 3px solid var(--primary-blue); position: sticky; top: 0; z-index: 1000; box-shadow: var(--shadow-sm); }
+        .header-inner { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; }
+        .logo { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .logo-icon { width: 50px; height: 50px; background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--white); font-weight: 700; }
+        .site-name { font-size: 22px; font-weight: 700; color: var(--primary-blue); }
+        .site-tagline { font-size: 11px; color: var(--text-secondary); font-weight: 500; text-transform: uppercase; letter-spacing: 0.5px; }
+        .main-navigation ul { display: flex; list-style: none; gap: 5px; }
+        .main-navigation a { color: var(--text-primary); text-decoration: none; padding: 12px 20px; border-radius: 6px; font-weight: 500; font-size: 15px; transition: all 0.2s; }
+        .main-navigation a:hover { background: var(--light-gray); color: var(--primary-blue); }
+        .breadcrumb { background: var(--white); padding: 15px 0; border-bottom: 1px solid var(--border-color); }
+        .breadcrumb-nav { display: flex; align-items: center; gap: 10px; font-size: 14px; }
+        .breadcrumb-nav a { color: var(--primary-blue); text-decoration: none; }
+        
+        .search-section { padding: 40px 0; }
+        .search-box { background: var(--white); border-radius: 16px; padding: 40px; box-shadow: var(--shadow-md); margin-bottom: 30px; }
+        .search-title { font-size: 28px; font-weight: 700; color: var(--primary-blue); margin-bottom: 20px; text-align: center; }
+        .search-form { display: flex; gap: 15px; max-width: 700px; margin: 0 auto; }
+        .search-form input { flex: 1; padding: 16px 24px; border: 2px solid var(--border-color); border-radius: 12px; font-size: 16px; font-family: inherit; transition: all 0.2s; }
+        .search-form input:focus { outline: none; border-color: var(--primary-blue); box-shadow: 0 0 0 3px rgba(11, 60, 93, 0.1); }
+        .search-form button { background: var(--primary-blue); color: var(--white); border: none; padding: 16px 32px; border-radius: 12px; font-size: 16px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+        .search-form button:hover { background: var(--secondary-blue); }
+        
+        .results-section { margin-top: 30px; }
+        .results-title { font-size: 20px; font-weight: 600; margin-bottom: 20px; color: var(--text-primary); }
+        .results-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 20px; }
+        .result-card { background: var(--white); border-radius: 12px; padding: 20px; border: 2px solid var(--border-color); transition: all 0.2s; text-decoration: none; color: inherit; display: block; }
+        .result-card:hover { border-color: var(--primary-blue); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+        .result-type { font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.5px; padding: 4px 10px; border-radius: 20px; display: inline-block; margin-bottom: 10px; }
+        .result-type.kota { background: #DBEAFE; color: #1E40AF; }
+        .result-type.layanan { background: #D1FAE5; color: #065F46; }
+        .result-type.provinsi { background: #FEF3C7; color: #92400E; }
+        .result-card h3 { font-size: 17px; font-weight: 600; margin-bottom: 8px; color: var(--primary-blue); }
+        .result-card p { font-size: 14px; color: var(--text-secondary); }
+        
+        .no-results { text-align: center; padding: 60px 20px; color: var(--text-secondary); }
+        .no-results-icon { font-size: 64px; margin-bottom: 20px; }
+        
+        .popular-searches { margin-top: 30px; }
+        .popular-title { font-size: 16px; font-weight: 600; margin-bottom: 15px; color: var(--text-secondary); }
+        .popular-tags { display: flex; flex-wrap: wrap; gap: 10px; }
+        .popular-tag { background: var(--light-gray); color: var(--text-primary); padding: 8px 16px; border-radius: 20px; text-decoration: none; font-size: 14px; transition: all 0.2s; border: 1px solid var(--border-color); }
+        .popular-tag:hover { background: var(--primary-blue); color: var(--white); border-color: var(--primary-blue); }
+        
+        .site-footer { background: var(--primary-blue); color: var(--white); padding: 30px 0; margin-top: 60px; }
+        .footer-bottom { text-align: center; font-size: 14px; opacity: 0.9; }
+        
+        @media (max-width: 768px) {
+            .search-form { flex-direction: column; }
+            .main-navigation { display: none; }
+            .search-box { padding: 25px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="top-bar">
+    <div class="container">
+        <div>🇮🇩 Portal Informasi Layanan Publik Indonesia</div>
+        <div>Sumber Informasi Terpercaya untuk Masyarakat</div>
+    </div>
+</div>
+
+<header class="site-header">
+    <div class="container">
+        <div class="header-inner">
+            <a href="/" class="logo">
+                <div class="logo-icon">LP</div>
+                <div>
+                    <div class="site-name">LayananPublik.com</div>
+                    <div class="site-tagline">Portal Layanan Publik</div>
+                </div>
+            </a>
+            <nav class="main-navigation">
+                <ul>
+                    <li><a href="/">Beranda</a></li>
+                    <li><a href="/provinsi/">Provinsi</a></li>
+                    <li><a href="/kota/">Kota</a></li>
+                    <li><a href="/layanan/">Layanan</a></li>
+                    <li><a href="/format-dokumen/">Format Dokumen</a></li>
+                    <li><a href="/cek-hitung/">Cek & Hitung</a></li>
+                    <li><a href="/tentang/">Tentang</a></li>
+                </ul>
+            </nav>
+        </div>
+    </div>
+</header>
+
+<div class="breadcrumb">
+    <div class="container">
+        <nav class="breadcrumb-nav">
+            <a href="/">🏠 Beranda</a>
+            <span>›</span>
+            <span>Pencarian</span>
+        </nav>
+    </div>
+</div>
+
+<section class="search-section">
+    <div class="container">
+        <div class="search-box">
+            <h1 class="search-title">🔍 Cari Layanan, Kota, atau Provinsi</h1>
+            <form class="search-form" id="searchForm">
+                <input type="search" id="searchInput" placeholder="Ketik nama layanan, kota, atau provinsi..." autofocus>
+                <button type="submit">Cari</button>
+            </form>
+            
+            <div class="popular-searches">
+                <div class="popular-title">Pencarian Populer:</div>
+                <div class="popular-tags">
+                    <a href="#" class="popular-tag" data-search="KTP">KTP</a>
+                    <a href="#" class="popular-tag" data-search="BPJS">BPJS</a>
+                    <a href="#" class="popular-tag" data-search="SAMSAT">SAMSAT</a>
+                    <a href="#" class="popular-tag" data-search="Jakarta">Jakarta</a>
+                    <a href="#" class="popular-tag" data-search="Surabaya">Surabaya</a>
+                    <a href="#" class="popular-tag" data-search="Bandung">Bandung</a>
+                    <a href="#" class="popular-tag" data-search="Medan">Medan</a>
+                    <a href="#" class="popular-tag" data-search="Paspor">Paspor</a>
+                    <a href="#" class="popular-tag" data-search="NPWP">NPWP</a>
+                </div>
+            </div>
+        </div>
+        
+        <div class="results-section" id="resultsSection" style="display: none;">
+            <h2 class="results-title" id="resultsTitle">Hasil Pencarian</h2>
+            <div class="results-grid" id="resultsGrid"></div>
+        </div>
+        
+        <div class="no-results" id="noResults" style="display: none;">
+            <div class="no-results-icon">🔍</div>
+            <h3>Tidak ada hasil ditemukan</h3>
+            <p>Coba gunakan kata kunci lain atau periksa ejaan Anda</p>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2024 LayananPublik.com - Portal Informasi Layanan Publik Indonesia</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+// Data untuk pencarian
+const searchData = [
+    // LAYANAN
+    {type: "layanan", name: "KTP (Kartu Tanda Penduduk)", url: "/layanan/identitas/ktp/", desc: "Panduan pembuatan dan perpanjangan KTP"},
+    {type: "layanan", name: "KK (Kartu Keluarga)", url: "/layanan/identitas/kk/", desc: "Panduan pembuatan Kartu Keluarga"},
+    {type: "layanan", name: "Akta Kelahiran", url: "/layanan/identitas/akta-kelahiran/", desc: "Panduan pembuatan akta kelahiran"},
+    {type: "layanan", name: "Akta Kematian", url: "/layanan/identitas/akta-kematian/", desc: "Panduan pembuatan akta kematian"},
+    {type: "layanan", name: "BPJS Kesehatan", url: "/layanan/kesehatan/bpjs/", desc: "Pendaftaran dan informasi BPJS Kesehatan"},
+    {type: "layanan", name: "SAMSAT", url: "/layanan/kendaraan/samsat/", desc: "Pembayaran pajak kendaraan bermotor"},
+    {type: "layanan", name: "SIM (Surat Izin Mengemudi)", url: "/layanan/kendaraan/sim/", desc: "Pembuatan dan perpanjangan SIM"},
+    {type: "layanan", name: "STNK", url: "/layanan/kendaraan/stnk/", desc: "Perpanjangan STNK kendaraan"},
+    {type: "layanan", name: "NPWP", url: "/layanan/pajak/npwp/", desc: "Pendaftaran Nomor Pokok Wajib Pajak"},
+    {type: "layanan", name: "Paspor", url: "/layanan/imigrasi/paspor/", desc: "Pembuatan dan perpanjangan paspor"},
+    {type: "layanan", name: "Visa", url: "/layanan/imigrasi/visa/", desc: "Informasi visa dan izin tinggal"},
+    {type: "layanan", name: "Sertifikat Tanah", url: "/layanan/pertanahan/sertifikat/", desc: "Pengurusan sertifikat tanah"},
+    {type: "layanan", name: "IMB", url: "/layanan/perizinan/imb/", desc: "Izin Mendirikan Bangunan"},
+    {type: "layanan", name: "SIUP", url: "/layanan/perizinan/siup/", desc: "Surat Izin Usaha Perdagangan"},
+    {type: "layanan", name: "Akta Nikah", url: "/layanan/pernikahan/akta-nikah/", desc: "Pencatatan pernikahan"},
+    {type: "layanan", name: "NISN", url: "/layanan/pendidikan/nisn/", desc: "Nomor Induk Siswa Nasional"},
+    {type: "layanan", name: "Beasiswa", url: "/layanan/pendidikan/beasiswa/", desc: "Informasi beasiswa pemerintah"},
+    {type: "layanan", name: "BPJS Ketenagakerjaan", url: "/layanan/ketenagakerjaan/bpjs-tk/", desc: "Jaminan sosial ketenagakerjaan"},
+    {type: "layanan", name: "Kartu Prakerja", url: "/layanan/ketenagakerjaan/prakerja/", desc: "Program Kartu Prakerja"},
+    {type: "layanan", name: "Bansos", url: "/layanan/sosial/bansos/", desc: "Bantuan sosial pemerintah"},
+    {type: "layanan", name: "PKH", url: "/layanan/sosial/pkh/", desc: "Program Keluarga Harapan"},
+    
+    // PROVINSI
+    {type: "provinsi", name: "Aceh", url: "/kota/aceh/", desc: "Layanan publik di Provinsi Aceh"},
+    {type: "provinsi", name: "Sumatera Utara", url: "/kota/sumatera-utara/", desc: "Layanan publik di Provinsi Sumatera Utara"},
+    {type: "provinsi", name: "Sumatera Barat", url: "/kota/sumatera-barat/", desc: "Layanan publik di Provinsi Sumatera Barat"},
+    {type: "provinsi", name: "Riau", url: "/kota/riau/", desc: "Layanan publik di Provinsi Riau"},
+    {type: "provinsi", name: "Kepulauan Riau", url: "/kota/kepulauan-riau/", desc: "Layanan publik di Provinsi Kepulauan Riau"},
+    {type: "provinsi", name: "Jambi", url: "/kota/jambi/", desc: "Layanan publik di Provinsi Jambi"},
+    {type: "provinsi", name: "Sumatera Selatan", url: "/kota/sumatera-selatan/", desc: "Layanan publik di Provinsi Sumatera Selatan"},
+    {type: "provinsi", name: "Bangka Belitung", url: "/kota/bangka-belitung/", desc: "Layanan publik di Provinsi Bangka Belitung"},
+    {type: "provinsi", name: "Bengkulu", url: "/kota/bengkulu/", desc: "Layanan publik di Provinsi Bengkulu"},
+    {type: "provinsi", name: "Lampung", url: "/kota/lampung/", desc: "Layanan publik di Provinsi Lampung"},
+    {type: "provinsi", name: "DKI Jakarta", url: "/kota/dki-jakarta/", desc: "Layanan publik di Provinsi DKI Jakarta"},
+    {type: "provinsi", name: "Banten", url: "/kota/banten/", desc: "Layanan publik di Provinsi Banten"},
+    {type: "provinsi", name: "Jawa Barat", url: "/kota/jawa-barat/", desc: "Layanan publik di Provinsi Jawa Barat"},
+    {type: "provinsi", name: "Jawa Tengah", url: "/kota/jawa-tengah/", desc: "Layanan publik di Provinsi Jawa Tengah"},
+    {type: "provinsi", name: "DI Yogyakarta", url: "/kota/di-yogyakarta/", desc: "Layanan publik di Provinsi DI Yogyakarta"},
+    {type: "provinsi", name: "Jawa Timur", url: "/kota/jawa-timur/", desc: "Layanan publik di Provinsi Jawa Timur"},
+    {type: "provinsi", name: "Bali", url: "/kota/bali/", desc: "Layanan publik di Provinsi Bali"},
+    {type: "provinsi", name: "Nusa Tenggara Barat", url: "/kota/nusa-tenggara-barat/", desc: "Layanan publik di Provinsi NTB"},
+    {type: "provinsi", name: "Nusa Tenggara Timur", url: "/kota/nusa-tenggara-timur/", desc: "Layanan publik di Provinsi NTT"},
+    {type: "provinsi", name: "Kalimantan Barat", url: "/kota/kalimantan-barat/", desc: "Layanan publik di Provinsi Kalimantan Barat"},
+    {type: "provinsi", name: "Kalimantan Tengah", url: "/kota/kalimantan-tengah/", desc: "Layanan publik di Provinsi Kalimantan Tengah"},
+    {type: "provinsi", name: "Kalimantan Selatan", url: "/kota/kalimantan-selatan/", desc: "Layanan publik di Provinsi Kalimantan Selatan"},
+    {type: "provinsi", name: "Kalimantan Timur", url: "/kota/kalimantan-timur/", desc: "Layanan publik di Provinsi Kalimantan Timur"},
+    {type: "provinsi", name: "Kalimantan Utara", url: "/kota/kalimantan-utara/", desc: "Layanan publik di Provinsi Kalimantan Utara"},
+    {type: "provinsi", name: "Sulawesi Utara", url: "/kota/sulawesi-utara/", desc: "Layanan publik di Provinsi Sulawesi Utara"},
+    {type: "provinsi", name: "Sulawesi Tengah", url: "/kota/sulawesi-tengah/", desc: "Layanan publik di Provinsi Sulawesi Tengah"},
+    {type: "provinsi", name: "Sulawesi Selatan", url: "/kota/sulawesi-selatan/", desc: "Layanan publik di Provinsi Sulawesi Selatan"},
+    {type: "provinsi", name: "Sulawesi Tenggara", url: "/kota/sulawesi-tenggara/", desc: "Layanan publik di Provinsi Sulawesi Tenggara"},
+    {type: "provinsi", name: "Gorontalo", url: "/kota/gorontalo/", desc: "Layanan publik di Provinsi Gorontalo"},
+    {type: "provinsi", name: "Sulawesi Barat", url: "/kota/sulawesi-barat/", desc: "Layanan publik di Provinsi Sulawesi Barat"},
+    {type: "provinsi", name: "Maluku", url: "/kota/maluku/", desc: "Layanan publik di Provinsi Maluku"},
+    {type: "provinsi", name: "Maluku Utara", url: "/kota/maluku-utara/", desc: "Layanan publik di Provinsi Maluku Utara"},
+    {type: "provinsi", name: "Papua", url: "/kota/papua/", desc: "Layanan publik di Provinsi Papua"},
+    {type: "provinsi", name: "Papua Barat", url: "/kota/papua-barat/", desc: "Layanan publik di Provinsi Papua Barat"},
+    
+    // KOTA POPULER
+    {type: "kota", name: "Jakarta Pusat", url: "/kota/dki-jakarta/jakarta-pusat/", desc: "Layanan publik di Jakarta Pusat"},
+    {type: "kota", name: "Jakarta Selatan", url: "/kota/dki-jakarta/jakarta-selatan/", desc: "Layanan publik di Jakarta Selatan"},
+    {type: "kota", name: "Jakarta Barat", url: "/kota/dki-jakarta/jakarta-barat/", desc: "Layanan publik di Jakarta Barat"},
+    {type: "kota", name: "Jakarta Timur", url: "/kota/dki-jakarta/jakarta-timur/", desc: "Layanan publik di Jakarta Timur"},
+    {type: "kota", name: "Jakarta Utara", url: "/kota/dki-jakarta/jakarta-utara/", desc: "Layanan publik di Jakarta Utara"},
+    {type: "kota", name: "Surabaya", url: "/kota/jawa-timur/surabaya/", desc: "Layanan publik di Kota Surabaya"},
+    {type: "kota", name: "Bandung", url: "/kota/jawa-barat/bandung/", desc: "Layanan publik di Kota Bandung"},
+    {type: "kota", name: "Medan", url: "/kota/sumatera-utara/medan/", desc: "Layanan publik di Kota Medan"},
+    {type: "kota", name: "Semarang", url: "/kota/jawa-tengah/semarang/", desc: "Layanan publik di Kota Semarang"},
+    {type: "kota", name: "Makassar", url: "/kota/sulawesi-selatan/makassar/", desc: "Layanan publik di Kota Makassar"},
+    {type: "kota", name: "Palembang", url: "/kota/sumatera-selatan/palembang/", desc: "Layanan publik di Kota Palembang"},
+    {type: "kota", name: "Tangerang", url: "/kota/banten/tangerang/", desc: "Layanan publik di Kota Tangerang"},
+    {type: "kota", name: "Depok", url: "/kota/jawa-barat/depok/", desc: "Layanan publik di Kota Depok"},
+    {type: "kota", name: "Bekasi", url: "/kota/jawa-barat/bekasi/", desc: "Layanan publik di Kota Bekasi"},
+    {type: "kota", name: "Bogor", url: "/kota/jawa-barat/bogor/", desc: "Layanan publik di Kota Bogor"},
+    {type: "kota", name: "Malang", url: "/kota/jawa-timur/malang/", desc: "Layanan publik di Kota Malang"},
+    {type: "kota", name: "Yogyakarta", url: "/kota/di-yogyakarta/yogyakarta/", desc: "Layanan publik di Kota Yogyakarta"},
+    {type: "kota", name: "Denpasar", url: "/kota/bali/denpasar/", desc: "Layanan publik di Kota Denpasar"},
+    {type: "kota", name: "Batam", url: "/kota/kepulauan-riau/batam/", desc: "Layanan publik di Kota Batam"},
+    {type: "kota", name: "Pekanbaru", url: "/kota/riau/pekanbaru/", desc: "Layanan publik di Kota Pekanbaru"},
+    {type: "kota", name: "Bandar Lampung", url: "/kota/lampung/bandar-lampung/", desc: "Layanan publik di Kota Bandar Lampung"},
+    {type: "kota", name: "Padang", url: "/kota/sumatera-barat/padang/", desc: "Layanan publik di Kota Padang"},
+    {type: "kota", name: "Banda Aceh", url: "/kota/aceh/banda-aceh/", desc: "Layanan publik di Kota Banda Aceh"},
+    {type: "kota", name: "Manado", url: "/kota/sulawesi-utara/manado/", desc: "Layanan publik di Kota Manado"},
+    {type: "kota", name: "Pontianak", url: "/kota/kalimantan-barat/pontianak/", desc: "Layanan publik di Kota Pontianak"},
+    {type: "kota", name: "Banjarmasin", url: "/kota/kalimantan-selatan/banjarmasin/", desc: "Layanan publik di Kota Banjarmasin"},
+    {type: "kota", name: "Samarinda", url: "/kota/kalimantan-timur/samarinda/", desc: "Layanan publik di Kota Samarinda"},
+    {type: "kota", name: "Balikpapan", url: "/kota/kalimantan-timur/balikpapan/", desc: "Layanan publik di Kota Balikpapan"},
+    {type: "kota", name: "Jayapura", url: "/kota/papua/jayapura/", desc: "Layanan publik di Kota Jayapura"},
+    {type: "kota", name: "Ambon", url: "/kota/maluku/ambon/", desc: "Layanan publik di Kota Ambon"},
+    {type: "kota", name: "Kupang", url: "/kota/nusa-tenggara-timur/kupang/", desc: "Layanan publik di Kota Kupang"},
+    {type: "kota", name: "Mataram", url: "/kota/nusa-tenggara-barat/mataram/", desc: "Layanan publik di Kota Mataram"},
+    {type: "kota", name: "Palu", url: "/kota/sulawesi-tengah/palu/", desc: "Layanan publik di Kota Palu"},
+    {type: "kota", name: "Kendari", url: "/kota/sulawesi-tenggara/kendari/", desc: "Layanan publik di Kota Kendari"},
+    {type: "kota", name: "Cirebon", url: "/kota/jawa-barat/cirebon/", desc: "Layanan publik di Kota Cirebon"},
+    {type: "kota", name: "Solo", url: "/kota/jawa-tengah/surakarta/", desc: "Layanan publik di Kota Surakarta/Solo"},
+    {type: "kota", name: "Surakarta", url: "/kota/jawa-tengah/surakarta/", desc: "Layanan publik di Kota Surakarta"},
+    {type: "kota", name: "Kediri", url: "/kota/jawa-timur/kediri/", desc: "Layanan publik di Kota Kediri"},
+    {type: "kota", name: "Sidoarjo", url: "/kota/jawa-timur/sidoarjo/", desc: "Layanan publik di Kabupaten Sidoarjo"},
+    {type: "kota", name: "Gresik", url: "/kota/jawa-timur/gresik/", desc: "Layanan publik di Kabupaten Gresik"},
+];
+
+// Get query from URL
+const urlParams = new URLSearchParams(window.location.search);
+const queryFromUrl = urlParams.get('q');
+if (queryFromUrl) {
+    document.getElementById('searchInput').value = queryFromUrl;
+    performSearch(queryFromUrl);
+}
+
+// Search form handler
+document.getElementById('searchForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+    const query = document.getElementById('searchInput').value.trim();
+    if (query) {
+        performSearch(query);
+        // Update URL
+        history.pushState(null, '', '/pencarian/?q=' + encodeURIComponent(query));
+    }
+});
+
+// Popular tag clicks
+document.querySelectorAll('.popular-tag').forEach(tag => {
+    tag.addEventListener('click', function(e) {
+        e.preventDefault();
+        const searchTerm = this.dataset.search;
+        document.getElementById('searchInput').value = searchTerm;
+        performSearch(searchTerm);
+        history.pushState(null, '', '/pencarian/?q=' + encodeURIComponent(searchTerm));
+    });
+});
+
+function performSearch(query) {
+    const lowerQuery = query.toLowerCase();
+    const results = searchData.filter(item => 
+        item.name.toLowerCase().includes(lowerQuery) || 
+        item.desc.toLowerCase().includes(lowerQuery)
+    );
+    
+    displayResults(results, query);
+}
+
+function displayResults(results, query) {
+    const resultsSection = document.getElementById('resultsSection');
+    const resultsGrid = document.getElementById('resultsGrid');
+    const resultsTitle = document.getElementById('resultsTitle');
+    const noResults = document.getElementById('noResults');
+    
+    if (results.length > 0) {
+        resultsSection.style.display = 'block';
+        noResults.style.display = 'none';
+        resultsTitle.textContent = `${results.length} hasil untuk "${query}"`;
+        
+        resultsGrid.innerHTML = results.map(item => `
+            <a href="${item.url}" class="result-card">
+                <span class="result-type ${item.type}">${item.type}</span>
+                <h3>${item.name}</h3>
+                <p>${item.desc}</p>
+            </a>
+        `).join('');
+    } else {
+        resultsSection.style.display = 'none';
+        noResults.style.display = 'block';
+    }
+}
+</script>
+
+</body>
+</html>
